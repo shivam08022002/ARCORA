@@ -1,0 +1,59 @@
+/* ─── Stats Section Scoped Styles (Tight Gaps) ─── */
+.pk-stat-section {
+  background-color: #FBF7EE;
+  color: #111410;
+  padding: 40px 20px;
+}
+
+@media (min-width: 768px) {
+  .pk-stat-section {
+    padding: 56px 48px;
+  }
+}
+
+.pk-stat-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.pk-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .pk-stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+}
+
+.pk-stat-item {
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .pk-stat-item {
+    text-align: left;
+  }
+}
+
+.pk-stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #111410;
+  letter-spacing: -0.03em;
+}
+
+.pk-stat-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #D4B07B;
+  margin-top: 8px;
+}

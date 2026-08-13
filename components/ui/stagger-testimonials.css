@@ -1,0 +1,188 @@
+/* ─── Stagger Testimonials Scoped Styles (Tight Gaps) ─── */
+.pk-test-section {
+  background-color: #0D110C;
+  color: #FBF7EE;
+  padding: 40px 20px;
+  border-top: 1px solid rgba(212, 176, 123, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .pk-test-section {
+    padding: 56px 48px;
+  }
+}
+
+.pk-test-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pk-test-header {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pk-test-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background-color: #161B14;
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D4B07B;
+  width: fit-content;
+}
+
+.pk-test-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #FBF7EE;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.pk-test-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.7);
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+.pk-test-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .pk-test-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pk-test-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pk-test-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #141A12;
+  border: 1px solid rgba(212, 176, 123, 0.25);
+  color: #FBF7EE;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  transition: all 0.4s ease;
+}
+
+.pk-test-card:hover {
+  border-color: rgba(212, 176, 123, 0.55);
+}
+
+.pk-test-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pk-test-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #D4B07B;
+}
+
+.pk-test-location {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #D4B07B;
+  font-family: var(--font-sans);
+  font-size: 10px;
+}
+
+.pk-test-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.88);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.pk-test-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 176, 123, 0.2);
+}
+
+.pk-test-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  flex-shrink: 0;
+}
+
+.pk-test-info {
+  min-width: 0;
+}
+
+.pk-test-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #FBF7EE;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk-test-role {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  color: #D4B07B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk-test-project {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  color: rgba(251, 247, 238, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

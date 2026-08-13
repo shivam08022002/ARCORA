@@ -9,31 +9,31 @@ export default function HighlightsGrid({ highlights }: HighlightsGridProps) {
   if (!highlights || highlights.length === 0) return null;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 my-12">
-      {highlights.map((item, idx) => {
-        // Asymmetric arrangement for highlights
-        const colSpan = idx % 2 === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-12';
-        const aspect = idx % 2 === 0 ? 'aspect-[16/10]' : 'aspect-[4/5]';
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 py-8">
+      {highlights.map((item, index) => {
+        const isWide = index % 3 === 0;
+        const colSpan = isWide ? 'lg:col-span-8' : 'lg:col-span-4';
 
         return (
-          <div key={idx} className={`${colSpan} group`}>
-            <div className={`relative w-full ${aspect} bg-grey-100 mb-6 overflow-hidden`}>
+          <div
+            key={index}
+            className={`${colSpan} group space-y-4 bg-forest-deep/80 p-6 rounded-[28px] border border-gold/25 shadow-xl`}
+          >
+            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-forest-deep border border-gold/15">
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
-            <div className="max-w-md">
-              <span className="text-[10px] font-mono text-grey-400 block mb-2">
-                DETAIL 0{idx + 1}
-              </span>
-              <h4 className="font-serif text-xl md:text-2xl mb-3 text-black">
+            <div className="space-y-1">
+              <span className="eyebrow text-gold text-[10px]">Highlight 0{index + 1}</span>
+              <h3 className="font-display text-xl font-bold text-cream mt-1">
                 {item.title}
-              </h4>
-              <p className="text-xs md:text-sm font-light text-grey-500 leading-relaxed">
+              </h3>
+              <p className="font-sans text-xs font-light text-cream/75 leading-relaxed">
                 {item.blurb}
               </p>
             </div>

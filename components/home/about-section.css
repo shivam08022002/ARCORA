@@ -1,0 +1,173 @@
+/* ─── About Section Scoped Styles (Tight Gaps) ─── */
+.pk-abt-section {
+  background-color: #0D110C;
+  color: #FBF7EE;
+  padding: 40px 20px;
+  border-top: 1px solid rgba(212, 176, 123, 0.15);
+}
+
+@media (min-width: 768px) {
+  .pk-abt-section {
+    padding: 56px 48px;
+  }
+}
+
+.pk-abt-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.pk-abt-header {
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pk-abt-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4B07B;
+}
+
+.pk-abt-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: #FBF7EE;
+  line-height: 1.1;
+}
+
+.pk-abt-intro {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.8);
+  line-height: 1.6;
+}
+
+.pk-abt-milestones-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .pk-abt-milestones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pk-abt-milestones-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pk-abt-milestone-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #141A12;
+  border: 1px solid rgba(212, 176, 123, 0.3);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pk-abt-year {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: #D4B07B;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pk-abt-milestone-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #FBF7EE;
+  margin-bottom: 6px;
+}
+
+.pk-abt-milestone-desc {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.75);
+  line-height: 1.6;
+}
+
+.pk-abt-line {
+  width: 24px;
+  height: 1px;
+  background: rgba(212, 176, 123, 0.4);
+}
+
+.pk-abt-partners-section {
+  padding-top: 24px;
+  border-top: 1px solid rgba(212, 176, 123, 0.2);
+}
+
+.pk-abt-partners-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #FBF7EE;
+  margin-bottom: 20px;
+}
+
+.pk-abt-partners-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .pk-abt-partners-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pk-abt-partner-card {
+  padding: 20px;
+  border-radius: 20px;
+  background: #141A12;
+  border: 1px solid rgba(212, 176, 123, 0.3);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pk-abt-partner-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #FBF7EE;
+  margin-top: 2px;
+}
+
+.pk-abt-partner-role {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  color: #D4B07B;
+}
+
+.pk-abt-partner-bio {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.75);
+  line-height: 1.6;
+}

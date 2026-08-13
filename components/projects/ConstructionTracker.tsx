@@ -1,4 +1,5 @@
 import { ConstructionMilestone } from '@/types/project';
+import { CheckCircle2, Clock } from 'lucide-react';
 
 interface ConstructionTrackerProps {
   milestones?: ConstructionMilestone[];
@@ -7,65 +8,64 @@ interface ConstructionTrackerProps {
 export default function ConstructionTracker({ milestones }: ConstructionTrackerProps) {
   if (!milestones || milestones.length === 0) return null;
 
-  const totalComplete = milestones.reduce(
-    (acc, m) => (m.complete ? acc + m.weightPercent : acc),
+  const totalCompleteWeight = milestones.reduce(
+    (acc, m) => acc + (m.complete ? m.weightPercent : 0),
     0
   );
 
   return (
-    <div className="border border-grey-200 p-8 md:p-12 my-12 bg-grey-100/50">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div className="py-8 my-6 p-8 rounded-[24px] bg-forest-deep border border-gold/30">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] bg-black text-white px-2.5 py-1 inline-block mb-3">
-            Status: Under Construction
-          </span>
-          <h3 className="font-serif text-2xl md:text-3xl text-black">
-            Construction Progress Tracker
+          <p className="eyebrow mb-1">Status: Under Construction</p>
+          <h3 className="font-display text-2xl font-bold text-cream">
+            Construction Milestones
           </h3>
         </div>
         <div className="text-right">
-          <span className="font-serif text-4xl md:text-5xl text-black">
-            {totalComplete}%
+          <span className="font-display text-3xl font-bold text-gold">
+            {totalCompleteWeight}%
           </span>
-          <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-grey-400">
-            Overall Completion
+          <p className="text-[10px] font-sans text-cream/50 uppercase tracking-widest">
+            Overall Progress
           </p>
         </div>
       </div>
 
       {/* Segmented Progress Bar */}
-      <div className="construction-bar mb-8 rounded-none overflow-hidden">
-        {milestones.map((milestone, idx) => (
+      <div className="construction-bar mb-8">
+        {milestones.map((m, i) => (
           <div
-            key={idx}
-            style={{ width: `${milestone.weightPercent}%` }}
-            className={`construction-segment ${
-              milestone.complete ? 'complete' : 'incomplete'
-            }`}
-            title={`${milestone.label}: ${milestone.complete ? 'Complete' : 'In Progress'} (${milestone.weightPercent}%)`}
+            key={i}
+            className={`construction-segment ${m.complete ? 'complete' : 'incomplete'}`}
+            style={{ width: `${m.weightPercent}%` }}
+            title={`${m.label}: ${m.weightPercent}% (${m.complete ? 'Complete' : 'In Progress'})`}
           />
         ))}
       </div>
 
-      {/* Milestone List */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-grey-200">
-        {milestones.map((m, idx) => (
-          <div key={idx} className="flex items-start gap-3 text-xs">
-            <span
-              className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-[9px] font-mono ${
-                m.complete ? 'bg-black text-white' : 'border border-grey-300 text-grey-400'
-              }`}
-            >
-              {m.complete ? '✓' : idx + 1}
-            </span>
-            <div>
-              <p className={`font-medium ${m.complete ? 'text-black' : 'text-grey-400'}`}>
-                {m.label}
-              </p>
-              <p className="text-[10px] font-mono text-grey-400">
-                Weight: {m.weightPercent}%
-              </p>
+      {/* Ordered Milestones List */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {milestones.map((m, i) => (
+          <div
+            key={i}
+            className={`p-4 rounded-xl border flex items-center justify-between ${
+              m.complete
+                ? 'border-gold/30 bg-gold/5 text-cream'
+                : 'border-cream/10 bg-forest/40 text-cream/60'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              {m.complete ? (
+                <CheckCircle2 size={16} className="text-gold shrink-0" />
+              ) : (
+                <Clock size={16} className="text-cream/40 shrink-0" />
+              )}
+              <span className="text-xs font-sans font-medium">{m.label}</span>
             </div>
+            <span className="text-[10px] font-sans font-semibold text-gold">
+              {m.weightPercent}%
+            </span>
           </div>
         ))}
       </div>

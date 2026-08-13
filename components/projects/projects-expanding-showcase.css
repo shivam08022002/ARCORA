@@ -1,0 +1,112 @@
+/* ─── Projects Expanding Showcase Scoped Styles (Tight Gaps) ─── */
+.pk-showcase-section {
+  background-color: #0D110C;
+  color: #FBF7EE;
+  padding: 36px 16px;
+  border-top: 1px solid rgba(212, 176, 123, 0.15);
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .pk-showcase-section {
+    padding: 48px 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pk-showcase-section {
+    padding: 56px 48px;
+  }
+}
+
+.pk-showcase-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pk-showcase-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid rgba(212, 176, 123, 0.15);
+  padding-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .pk-showcase-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.pk-showcase-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pk-showcase-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D4B07B;
+}
+
+.pk-showcase-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #FBF7EE;
+  line-height: 1.1;
+}
+
+.pk-showcase-count {
+  color: rgba(212, 176, 123, 0.6);
+  font-weight: 300;
+  font-size: 0.8em;
+}
+
+.pk-showcase-subtitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.7);
+}
+
+.pk-showcase-archive-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  background-color: #D4B07B;
+  border: 1px solid #D4B07B;
+  color: #0D110C;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(212, 176, 123, 0.3);
+  transition: all 0.3s ease;
+  align-self: flex-start;
+}
+
+@media (min-width: 640px) {
+  .pk-showcase-archive-btn {
+    align-self: auto;
+  }
+}
+
+.pk-showcase-archive-btn:hover {
+  background-color: #E4BF88;
+  border-color: #E4BF88;
+  transform: translateY(-1px);
+}

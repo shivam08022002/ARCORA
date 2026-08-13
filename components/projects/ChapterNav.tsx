@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import './chapter-nav.css';
 
 interface Chapter {
   id: string;
@@ -12,17 +13,21 @@ interface ChapterNavProps {
 }
 
 export default function ChapterNav({ chapters }: ChapterNavProps) {
-  const [activeChapter, setActiveChapter] = useState<string>(chapters[0]?.id || '');
+  const [activeId, setActiveId] = useState(chapters[0]?.id || '');
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollPos = window.scrollY + 200;
+      const scrollPos = window.scrollY + 250;
 
-      for (let i = chapters.length - 1; i >= 0; i--) {
-        const el = document.getElementById(chapters[i].id);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveChapter(chapters[i].id);
-          break;
+      for (const chapter of chapters) {
+        const el = document.getElementById(chapter.id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPos >= top && scrollPos < top + height) {
+            setActiveId(chapter.id);
+            break;
+          }
         }
       }
     };
@@ -34,26 +39,39 @@ export default function ChapterNav({ chapters }: ChapterNavProps) {
   const scrollToChapter = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 100;
-      window.scrollTo({ top, behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <nav className="chapter-nav" aria-label="Chapter navigation">
-      {chapters.map((chapter, idx) => {
-        const isActive = activeChapter === chapter.id;
-        return (
+    <>
+      {/* Desktop Vertical Right Chapter Nav (Hidden on <1024px, Flex on >=1024px) */}
+      <nav className="pk-cnav-desktop" aria-label="Desktop chapter navigation">
+        {chapters.map((ch, i) => (
           <button
-            key={chapter.id}
-            onClick={() => scrollToChapter(chapter.id)}
-            className={`chapter-nav-item ${isActive ? 'active font-bold border-r-2 border-black pr-2' : ''}`}
+            key={ch.id}
+            onClick={() => scrollToChapter(ch.id)}
+            className={`pk-cnav-item ${activeId === ch.id ? 'pk-cnav-item-active' : ''}`}
+            data-magnetic
           >
-            <span className="opacity-40 mr-1.5 font-mono text-[9px]">0{idx + 1}</span>
-            <span>{chapter.label}</span>
+            <span className="pk-cnav-num">0{i + 1}</span>
+            <span>{ch.label}</span>
           </button>
-        );
-      })}
-    </nav>
+        ))}
+      </nav>
+
+      {/* Mobile Horizontal Bottom Floating Chapter Nav */}
+      <nav className="pk-cnav-mobile" aria-label="Mobile chapter navigation">
+        {chapters.map((ch, i) => (
+          <button
+            key={ch.id}
+            onClick={() => scrollToChapter(ch.id)}
+            className={`pk-cnav-mobile-item ${activeId === ch.id ? 'pk-cnav-mobile-item-active' : ''}`}
+          >
+            0{i + 1} {ch.label}
+          </button>
+        ))}
+      </nav>
+    </>
   );
 }

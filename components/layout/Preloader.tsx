@@ -1,58 +1,101 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
+import gsap from 'gsap';
+import './preloader.css';
 
 export default function Preloader({ onComplete }: { onComplete: () => void }) {
   const [count, setCount] = useState(0);
-  const [hiding, setHiding] = useState(false);
-  const animFrameRef = useRef<number>(0);
-  const startTimeRef = useRef<number>(0);
-  const duration = 1400; // Snappier 1.4s duration
+  const containerRef = useRef<HTMLDivElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const progressLineRef = useRef<HTMLDivElement>(null);
+  const animRef = useRef<number | null>(null);
 
   useEffect(() => {
-    startTimeRef.current = performance.now();
+    // Lock scroll during preloader
+    document.body.style.overflow = 'hidden';
 
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTimeRef.current;
+    // Animate the logo entrance
+    if (logoRef.current) {
+      gsap.fromTo(
+        logoRef.current,
+        { scale: 0.8, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.8, ease: 'power2.out' }
+      );
+    }
+
+    // Counter animation: 0 → 100
+    const start = performance.now();
+    const duration = 2000;
+
+    const step = (now: number) => {
+      const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
-      // Fast ease-out cubic
+      // Ease-out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
-      const value = Math.floor(eased * 100);
-      setCount(value);
+      const currentCount = Math.floor(eased * 100);
+      setCount(currentCount);
+
+      if (progressLineRef.current) {
+        progressLineRef.current.style.width = `${currentCount}%`;
+      }
 
       if (progress < 1) {
-        animFrameRef.current = requestAnimationFrame(animate);
+        animRef.current = requestAnimationFrame(step);
       } else {
-        setTimeout(() => {
-          setHiding(true);
-          setTimeout(onComplete, 500);
-        }, 200);
+        // Unlock scroll & trigger smooth slide curtain exit
+        document.body.style.overflow = '';
+        if (containerRef.current) {
+          gsap.to(containerRef.current, {
+            yPercent: -100,
+            duration: 0.8,
+            ease: 'power3.inOut',
+            onComplete,
+          });
+        }
       }
     };
 
-    animFrameRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animFrameRef.current);
+    animRef.current = requestAnimationFrame(step);
+
+    return () => {
+      document.body.style.overflow = '';
+      if (animRef.current) cancelAnimationFrame(animRef.current);
+    };
   }, [onComplete]);
 
   return (
     <div
-      className={`preloader transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        hiding ? 'opacity-0 -translate-y-full pointer-events-none' : 'opacity-100 translate-y-0'
-      }`}
+      ref={containerRef}
+      className="pk-loader-root"
     >
-      <div className="text-center">
-        <div className="preloader-counter tabular-nums font-serif text-[clamp(4rem,15vw,12rem)] tracking-tight">
-          {count}
-        </div>
-        <div className="w-48 h-[1px] bg-grey-800 mx-auto mt-8 overflow-hidden relative">
-          <div
-            className="h-full bg-white transition-all duration-75"
-            style={{ width: `${count}%` }}
-          />
-        </div>
-        <p className="text-[10px] font-mono text-grey-500 uppercase tracking-[0.3em] mt-6">
-          ARCORA STUDIO • 2026
-        </p>
+      {/* Gold ARCORA Brand Logo */}
+      <div ref={logoRef} style={{ position: 'relative', width: 220, height: 64 }}>
+        <Image
+          src="/site-logo.png"
+          alt="ARCORA Architecture"
+          fill
+          className="object-contain"
+          priority
+        />
+      </div>
+
+      {/* Brand Eyebrow */}
+      <span className="pk-loader-eyebrow">ARCHITECTURE STUDIO</span>
+
+      {/* Counter */}
+      <div className="pk-loader-counter">
+        {count}%
+      </div>
+
+      {/* Progress Bar Container */}
+      <div className="pk-loader-bar-wrap">
+        <div
+          ref={progressLineRef}
+          className="pk-loader-bar-inner"
+          style={{ width: '0%' }}
+        />
       </div>
     </div>
   );

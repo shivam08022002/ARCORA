@@ -1,3 +1,6 @@
+'use client';
+
+import { use } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,23 +12,26 @@ import NearbyPlaces from '@/components/projects/NearbyPlaces';
 import ProjectMap from '@/components/projects/ProjectMap';
 import ConstructionTracker from '@/components/projects/ConstructionTracker';
 import RelatedProjects from '@/components/projects/RelatedProjects';
+import { ArrowLeft, MapPin, ArrowRight } from 'lucide-react';
+import { useContact } from '@/context/ContactContext';
+import './project-detail.css';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default async function ProjectDetailPage({ params }: ProjectPageProps) {
-  const { slug } = await params;
+export default function ProjectDetailPage({ params }: ProjectPageProps) {
+  const { slug } = use(params);
   const project = getProjectBySlug(slug);
+  const { openContact } = useContact();
 
   if (!project) {
     notFound();
   }
 
-  const related = getRelatedProjects(slug, 3);
+  const related = getRelatedProjects(slug);
   const isUnderConstruction = project.status === 'under_construction';
 
-  // Chapters definition for nav
   const chapters = [
     { id: 'chapter-overview', label: 'Overview' },
     { id: 'chapter-concept', label: 'Concept & Site' },
@@ -36,37 +42,51 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   ];
 
   return (
-    <div className="relative pt-24 pb-24">
+    <div className="pk-pdt-page">
       {/* Floating Sticky Chapter Nav */}
       <ChapterNav chapters={chapters} />
 
-      <div className="max-w-[1200px] mx-auto px-6 md:px-10">
-        {/* Back Link */}
-        <div className="mb-12">
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-grey-400 hover:text-black transition-colors"
-          >
-            ← Back to All Projects
-          </Link>
-        </div>
+      {/* Floating Inquire Button */}
+      <button
+        onClick={openContact}
+        className="pk-pdt-sticky-cta"
+      >
+        <span>Inquire About Project</span>
+        <ArrowRight size={14} />
+      </button>
 
-        {/* --- CHAPTER 1: OVERVIEW --- */}
-        <section id="chapter-overview" className="scroll-mt-32 pb-16">
-          <div className="mb-8">
-            <span className="text-[10px] font-mono text-grey-400 uppercase tracking-[0.2em]">
-              {project.category} • {project.location.city}, {project.location.country}
-            </span>
-            <h1 className="font-serif text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-[-0.03em] mt-3 mb-6">
+      {/* --- CHAPTER 1: OVERVIEW (Cream) --- */}
+      <section id="chapter-overview" className="pk-pdt-section-cream scroll-mt-24">
+        <div className="pk-pdt-container">
+          {/* Back Link */}
+          <div>
+            <Link
+              href="/work"
+              className="pk-pdt-back-link"
+              data-magnetic
+            >
+              <ArrowLeft size={13} />
+              <span>Back to All Projects</span>
+            </Link>
+          </div>
+
+          <div className="pk-pdt-hero-header">
+            <div className="pk-pdt-badge-row">
+              <MapPin size={14} style={{ color: '#D4B07B' }} />
+              <span className="pk-pdt-eyebrow">
+                01 / OVERVIEW · {project.category} · {project.location.city}, {project.location.country}
+              </span>
+            </div>
+            <h1 className="pk-pdt-title">
               {project.title}
             </h1>
-            <p className="font-serif italic text-xl md:text-2xl text-grey-600 max-w-2xl">
-              {project.subtitle}
+            <p className="pk-pdt-subtitle">
+              “{project.subtitle}”
             </p>
           </div>
 
-          {/* Full-bleed Hero Media */}
-          <div className="relative w-full aspect-[16/9] md:aspect-[21/9] bg-grey-100 my-8 overflow-hidden">
+          {/* Hero Media */}
+          <div className="pk-pdt-hero-frame">
             <Image
               src={project.coverImage}
               alt={project.title}
@@ -78,101 +98,109 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
 
           {/* Key Specs Bar */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-8 border-t border-b border-grey-200 my-8">
-            <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-grey-400">Year</p>
-              <p className="font-serif text-lg text-black mt-1">
+          <div className="pk-pdt-specs-bar">
+            <div className="pk-pdt-spec-item">
+              <span className="pk-pdt-spec-label">Completion Year</span>
+              <span className="pk-pdt-spec-val">
                 {isUnderConstruction ? 'Under Construction' : project.details.yearCompleted || '—'}
-              </p>
+              </span>
             </div>
-            <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-grey-400">Site Area</p>
-              <p className="font-serif text-lg text-black mt-1">
+            <div className="pk-pdt-spec-item">
+              <span className="pk-pdt-spec-label">Site Area</span>
+              <span className="pk-pdt-spec-val">
                 {project.details.siteAreaSqFt.toLocaleString()} sq ft
-              </p>
+              </span>
             </div>
-            <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-grey-400">Built-Up Area</p>
-              <p className="font-serif text-lg text-black mt-1">
+            <div className="pk-pdt-spec-item">
+              <span className="pk-pdt-spec-label">Built-Up Area</span>
+              <span className="pk-pdt-spec-val">
                 {project.details.builtUpAreaSqFt.toLocaleString()} sq ft
-              </p>
+              </span>
             </div>
-            <div>
-              <p className="text-[10px] font-mono uppercase tracking-[0.15em] text-grey-400">Principal Architect</p>
-              <p className="font-serif text-lg text-black mt-1">
+            <div className="pk-pdt-spec-item">
+              <span className="pk-pdt-spec-label">Principal Architect</span>
+              <span className="pk-pdt-spec-val">
                 {project.details.principalArchitect}
-              </p>
+              </span>
             </div>
           </div>
 
-          {/* Construction Tracker (If applicable) */}
+          {/* Construction Tracker */}
           {isUnderConstruction && (
             <ConstructionTracker milestones={project.constructionMilestones} />
           )}
-        </section>
+        </div>
+      </section>
 
-        {/* --- CHAPTER 2: CONCEPT & SITE --- */}
-        <section id="chapter-concept" className="scroll-mt-32 py-16 border-t border-grey-200">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
-            <div className="md:col-span-4">
-              <span className="text-xs font-mono text-grey-400">02 /</span>
-              <h2 className="font-serif text-3xl md:text-4xl mt-2">
-                Concept & Site
+      {/* --- CHAPTER 2: CONCEPT & SITE (Forest) --- */}
+      <section id="chapter-concept" className="pk-pdt-section-forest scroll-mt-24">
+        <div className="pk-pdt-container">
+          <div className="pk-pdt-concept-grid">
+            <div>
+              <span className="pk-pdt-eyebrow">02 / CHAPTER</span>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-cream mt-1">
+                Concept &amp; Site Strategy
               </h2>
             </div>
-            <div className="md:col-span-8 space-y-6">
-              <p className="font-serif text-xl md:text-2xl text-black leading-snug">
-                &ldquo;{project.description.tagline}&rdquo;
+            <div>
+              <p className="pk-pdt-concept-tagline">
+                “{project.description.tagline}”
               </p>
-              <p className="text-sm md:text-base font-light text-grey-600 leading-relaxed">
+              <p className="pk-pdt-text-body" style={{ marginBottom: 20 }}>
                 {project.description.summary}
               </p>
-              <p className="text-sm md:text-base font-light text-grey-500 leading-relaxed">
+              <p className="pk-pdt-text-full">
                 {project.description.full}
               </p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* --- CHAPTER 3: HIGHLIGHTS --- */}
-        <section id="chapter-highlights" className="scroll-mt-32 py-16 border-t border-grey-200">
-          <div className="mb-12">
-            <span className="text-xs font-mono text-grey-400">03 /</span>
-            <h2 className="font-serif text-3xl md:text-4xl mt-2">
+      {/* --- CHAPTER 3: HIGHLIGHTS (Cream) --- */}
+      <section id="chapter-highlights" className="pk-pdt-section-cream scroll-mt-24">
+        <div className="pk-pdt-container">
+          <div style={{ marginBottom: 24 }}>
+            <span className="pk-pdt-eyebrow">03 / CHAPTER</span>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
               Architectural Highlights
             </h2>
           </div>
           <HighlightsGrid highlights={project.highlights} />
-        </section>
+        </div>
+      </section>
 
-        {/* --- CHAPTER 4: GALLERY --- */}
-        <section id="chapter-gallery" className="scroll-mt-32 py-16 border-t border-grey-200">
-          <div className="mb-8">
-            <span className="text-xs font-mono text-grey-400">04 /</span>
-            <h2 className="font-serif text-3xl md:text-4xl mt-2">
-              Media & Drawings Gallery
+      {/* --- CHAPTER 4: GALLERY (Forest) --- */}
+      <section id="chapter-gallery" className="pk-pdt-section-forest scroll-mt-24">
+        <div className="pk-pdt-container">
+          <div style={{ marginBottom: 24 }}>
+            <span className="pk-pdt-eyebrow">04 / CHAPTER</span>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-cream mt-1">
+              Media &amp; Drawings Gallery
             </h2>
           </div>
           <ProjectGallery media={project.media} />
-        </section>
+        </div>
+      </section>
 
-        {/* --- CHAPTER 5: SPECIFICATIONS --- */}
-        <section id="chapter-specs" className="scroll-mt-32 py-16 border-t border-grey-200">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            <div className="md:col-span-4">
-              <span className="text-xs font-mono text-grey-400">05 /</span>
-              <h2 className="font-serif text-3xl md:text-4xl mt-2">
-                Technical Specs
+      {/* --- CHAPTER 5: SPECIFICATIONS (Cream) --- */}
+      <section id="chapter-specs" className="pk-pdt-section-cream scroll-mt-24">
+        <div className="pk-pdt-container">
+          <div className="pk-pdt-concept-grid">
+            <div>
+              <span className="pk-pdt-eyebrow">05 / CHAPTER</span>
+              <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mt-1">
+                Technical Specifications
               </h2>
             </div>
-            <div className="md:col-span-8">
-              <div className="divide-y divide-grey-200 border-t border-b border-grey-200">
+            <div>
+              <div className="pk-pdt-specs-table">
                 {project.specifications.map((spec, idx) => (
-                  <div key={idx} className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <span className="text-xs font-mono uppercase tracking-[0.15em] text-grey-400">
+                  <div key={idx} className="pk-pdt-specs-row">
+                    <span className="pk-pdt-specs-row-label">
                       {spec.label}
                     </span>
-                    <span className="text-sm font-light text-black">
+                    <span className="pk-pdt-specs-row-val">
                       {spec.value}
                     </span>
                   </div>
@@ -180,14 +208,16 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               </div>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* --- CHAPTER 6: LOCATION --- */}
-        <section id="chapter-location" className="scroll-mt-32 py-16 border-t border-grey-200">
-          <div className="mb-8">
-            <span className="text-xs font-mono text-grey-400">06 /</span>
-            <h2 className="font-serif text-3xl md:text-4xl mt-2">
-              Location & Context
+      {/* --- CHAPTER 6: LOCATION (Forest) --- */}
+      <section id="chapter-location" className="pk-pdt-section-forest scroll-mt-24">
+        <div className="pk-pdt-container">
+          <div style={{ marginBottom: 24 }}>
+            <span className="pk-pdt-eyebrow">06 / CHAPTER</span>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-cream mt-1">
+              Location &amp; Microclimate Context
             </h2>
           </div>
 
@@ -203,10 +233,14 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             city={project.location.city}
             title={project.title}
           />
-        </section>
+        </div>
+      </section>
 
-        {/* Related Projects */}
-        <RelatedProjects projects={related} />
+      {/* Related Projects (Cream) */}
+      <div className="pk-pdt-section-cream">
+        <div className="pk-pdt-container">
+          <RelatedProjects projects={related} />
+        </div>
       </div>
     </div>
   );

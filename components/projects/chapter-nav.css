@@ -1,0 +1,117 @@
+/* ─── Chapter Nav Scoped Styles ─── */
+/* Desktop Vertical Floating Right Chapter Nav (Hidden on <1024px, Flex on >=1024px) */
+.pk-cnav-desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pk-cnav-desktop {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    position: fixed;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    background: rgba(13, 17, 12, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(212, 176, 123, 0.35);
+    border-radius: 24px;
+    padding: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.pk-cnav-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: rgba(251, 247, 238, 0.65);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: all 0.25 ease;
+  white-space: nowrap;
+}
+
+.pk-cnav-item:hover {
+  color: #FBF7EE;
+  background: rgba(212, 176, 123, 0.12);
+}
+
+.pk-cnav-item-active {
+  background: #D4B07B !important;
+  color: #0D110C !important;
+  border-color: #D4B07B !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px rgba(212, 176, 123, 0.4);
+}
+
+.pk-cnav-num {
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* Mobile Bottom Horizontal Pill Nav (Flex on <1024px, Hidden on >=1024px) */
+.pk-cnav-mobile {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  max-width: 92vw;
+  background: rgba(13, 17, 12, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  border-radius: 9999px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+  scrollbar-width: none;
+}
+
+.pk-cnav-mobile::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .pk-cnav-mobile {
+    display: none;
+  }
+}
+
+.pk-cnav-mobile-item {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: rgba(251, 247, 238, 0.75);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pk-cnav-mobile-item-active {
+  background: #D4B07B;
+  color: #0D110C;
+  font-weight: 700;
+}

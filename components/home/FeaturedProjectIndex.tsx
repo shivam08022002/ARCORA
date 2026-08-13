@@ -21,7 +21,6 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (isTouchRef.current || !previewRef.current) return;
-    // Smooth GSAP follow cursor
     gsap.to(previewRef.current, {
       x: e.clientX + 25,
       y: e.clientY - 120,
@@ -36,26 +35,22 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
   };
 
   return (
-    <section className="py-24 md:py-36 px-6 md:px-10 relative">
+    <section className="section-cream py-24 md:py-36 px-6 md:px-12 relative">
       <div className="max-w-[1400px] mx-auto">
         {/* Section header */}
-        <div className="flex items-end justify-between mb-16 border-b border-grey-200 pb-8">
+        <div className="flex items-end justify-between mb-16 border-b border-ink/10 pb-8">
           <div>
-            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-grey-400 mb-4">
-              Selected Work Index
-            </p>
-            <h2 className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.1] tracking-[-0.02em]">
+            <p className="eyebrow mb-4">Selected Work Index</p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1] text-ink tracking-[-0.02em]">
               Featured Projects
             </h2>
           </div>
           <Link
             href="/work"
-            className="hidden md:inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-grey-500 hover:text-black transition-colors group"
+            className="hidden md:inline-flex items-center gap-3 text-xs font-sans uppercase tracking-[0.2em] text-ink/60 hover:text-gold transition-colors link-draw"
+            data-magnetic
           >
             <span>View All ({projects.length})</span>
-            <span className="w-8 h-[1px] bg-grey-300 relative overflow-hidden">
-              <span className="absolute inset-0 bg-black -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
-            </span>
           </Link>
         </div>
 
@@ -68,10 +63,10 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
             <div key={project.slug}>
               <Link
                 href={project.status === 'under_construction' ? '#' : `/projects/${project.slug}`}
-                className={`group flex items-center py-6 md:py-8 border-b border-grey-200 transition-colors duration-300 ${
+                className={`group flex items-center py-6 md:py-8 border-b border-ink/10 transition-colors duration-300 ${
                   project.status === 'under_construction'
                     ? 'cursor-default opacity-60'
-                    : 'hover:bg-grey-100/60'
+                    : 'hover:bg-ink/5'
                 }`}
                 onMouseEnter={() => {
                   if (!isTouchRef.current) setHoveredIndex(i);
@@ -85,29 +80,30 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
                   }
                   handleTap(i);
                 }}
+                data-magnetic
               >
                 {/* Number */}
-                <span className="text-xs font-mono tracking-[0.15em] text-grey-400 w-14 shrink-0">
+                <span className="text-xs font-sans font-medium tracking-[0.15em] text-gold w-14 shrink-0">
                   ({padIndex(i)})
                 </span>
 
                 {/* Title */}
-                <span className="font-serif text-xl md:text-3xl lg:text-4xl tracking-[-0.02em] flex-1 group-hover:translate-x-3 transition-transform duration-500 text-black">
+                <span className="font-display text-xl md:text-3xl lg:text-4xl font-bold tracking-[-0.02em] flex-1 group-hover:translate-x-3 transition-transform duration-500 text-ink">
                   {project.title}
                 </span>
 
                 {/* City */}
-                <span className="hidden md:block text-xs font-medium uppercase tracking-[0.15em] text-grey-400 mr-8">
+                <span className="hidden md:block text-xs font-sans font-medium uppercase tracking-[0.15em] text-ink/50 mr-8">
                   {project.location.city}
                 </span>
 
                 {/* Category */}
-                <span className="hidden lg:block text-xs text-grey-400 mr-8 capitalize font-mono">
+                <span className="hidden lg:block text-xs text-ink/50 mr-8 capitalize font-sans tracking-wider">
                   {project.category}
                 </span>
 
                 {/* Year / Status */}
-                <span className="text-xs text-grey-400 shrink-0 font-mono">
+                <span className="text-xs text-gold shrink-0 font-sans font-medium">
                   {project.status === 'under_construction'
                     ? 'Coming Soon'
                     : project.details.yearCompleted || '—'
@@ -117,8 +113,8 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
 
               {/* Mobile tap-to-reveal thumbnail */}
               {tappedIndex === i && (
-                <div className="md:hidden px-14 py-4 bg-grey-100">
-                  <div className="relative w-full aspect-[16/10] overflow-hidden">
+                <div className="md:hidden px-6 py-4 bg-ink/5 my-2 rounded-xl">
+                  <div className="relative w-full aspect-[16/10] rounded-lg overflow-hidden">
                     <Image
                       src={project.coverImage}
                       alt={project.title}
@@ -137,7 +133,7 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
         <div className="mt-8 md:hidden">
           <Link
             href="/work"
-            className="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-grey-500"
+            className="inline-flex items-center gap-3 text-xs font-sans uppercase tracking-[0.2em] text-gold"
           >
             View All Projects →
           </Link>
@@ -158,7 +154,7 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
         }}
       >
         {hoveredIndex !== null && projects[hoveredIndex] && (
-          <div className="relative w-full h-full border border-black/20 shadow-2xl bg-black overflow-hidden">
+          <div className="relative w-full h-full border border-gold/30 rounded-2xl shadow-2xl bg-forest overflow-hidden">
             <Image
               src={projects[hoveredIndex].coverImage}
               alt=""
@@ -166,9 +162,11 @@ export default function FeaturedProjectIndex({ projects }: { projects: Project[]
               className="object-cover"
               sizes="340px"
             />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent p-3 text-white">
-              <p className="text-xs font-serif">{projects[hoveredIndex].title}</p>
-              <p className="text-[9px] font-mono uppercase text-white/70">{projects[hoveredIndex].location.city}, {projects[hoveredIndex].location.country}</p>
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-forest-deep/90 to-transparent p-4 text-cream">
+              <p className="text-sm font-display font-bold">{projects[hoveredIndex].title}</p>
+              <p className="text-[10px] font-sans uppercase tracking-widest text-gold mt-0.5">
+                {projects[hoveredIndex].location.city}, {projects[hoveredIndex].location.country}
+              </p>
             </div>
           </div>
         )}

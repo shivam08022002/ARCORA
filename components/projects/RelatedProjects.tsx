@@ -1,5 +1,9 @@
+'use client';
+
 import { Project } from '@/types/project';
 import ProjectCard from './ProjectCard';
+import Link from 'next/link';
+import './related-projects.css';
 
 interface RelatedProjectsProps {
   projects: Project[];
@@ -9,19 +13,28 @@ export default function RelatedProjects({ projects }: RelatedProjectsProps) {
   if (!projects || projects.length === 0) return null;
 
   return (
-    <section className="py-24 border-t border-grey-200 mt-24">
-      <div className="max-w-[1400px] mx-auto">
-        <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-grey-400 mb-4">
-          Explore Further
-        </p>
-        <h3 className="font-serif text-3xl md:text-4xl mb-12">
-          Related Projects
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {projects.map(p => (
-            <ProjectCard key={p.id} project={p} aspectRatio="standard" />
-          ))}
+    <section className="pk-rel-section">
+      <div className="pk-rel-header">
+        <div>
+          <span className="pk-rel-eyebrow">PORTFOLIO ARCHIVE</span>
+          <h2 className="pk-rel-title">
+            Explore Other Works <span style={{ opacity: 0.6, fontWeight: 300, fontSize: '0.85em' }}>({projects.length})</span>
+          </h2>
         </div>
+        <Link
+          href="/work"
+          className="pk-showcase-archive-btn"
+          data-magnetic
+        >
+          <span>View Full Archive →</span>
+        </Link>
+      </div>
+
+      {/* Grid of ALL remaining projects */}
+      <div className="pk-rel-grid">
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} aspectRatio="standard" />
+        ))}
       </div>
     </section>
   );

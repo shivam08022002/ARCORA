@@ -17,52 +17,53 @@ export default function AdminJournalPage() {
   };
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-6">
-        <div>
-          <h1 className="text-xl font-bold text-white tracking-wider">JOURNAL ARTICLES EDITOR</h1>
-          <p className="text-zinc-500 text-xs mt-1">Manage essays, publication posts, and studio research notes</p>
+    <div className="ad-page">
+      <div className="ad-stack">
+        <div className="ad-header">
+          <div>
+            <p className="ad-header-pretitle">Content</p>
+            <h1 className="ad-header-title">Journal Articles</h1>
+            <p className="ad-header-subtitle">Manage essays, publication posts, and studio research notes</p>
+          </div>
+          <button className="ad-btn ad-btn-primary">+ Write New Essay</button>
         </div>
-        <button className="bg-white text-black font-semibold px-4 py-2 text-xs hover:bg-zinc-200 transition-colors">
-          + Write New Essay
-        </button>
-      </div>
 
-      <div className="bg-[#141414] border border-zinc-800">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-zinc-800 text-[10px] uppercase text-zinc-500 bg-zinc-900/40">
-              <th className="p-4">Article Title</th>
-              <th className="p-4">Category</th>
-              <th className="p-4">Date</th>
-              <th className="p-4">Status</th>
-              <th className="p-4 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-zinc-800/60 text-xs">
-            {articles.map((art) => (
-              <tr key={art.id} className="hover:bg-zinc-900/40">
-                <td className="p-4 font-bold text-white">{art.title}</td>
-                <td className="p-4 text-zinc-400 font-mono">{art.category}</td>
-                <td className="p-4 text-zinc-400 font-mono">{art.date}</td>
-                <td className="p-4">
-                  <button
-                    onClick={() => toggleStatus(art.id)}
-                    className={`px-2.5 py-0.5 text-[9px] uppercase font-bold tracking-wider cursor-pointer ${
-                      art.status === 'published' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-zinc-800 text-zinc-400 border border-zinc-700'
-                    }`}
-                  >
-                    {art.status}
-                  </button>
-                </td>
-                <td className="p-4 text-right space-x-3">
-                  <button className="text-zinc-300 hover:text-white underline">Edit</button>
-                  <button onClick={() => setArticles(articles.filter(a => a.id !== art.id))} className="text-red-400 hover:text-red-300 underline">Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="ad-card">
+          <div className="ad-overflow-x">
+            <table className="ad-table">
+              <thead>
+                <tr>
+                  <th>Article Title</th>
+                  <th className="ad-hide-mobile">Category</th>
+                  <th className="ad-hide-mobile">Date</th>
+                  <th>Status</th>
+                  <th className="ad-cell-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {articles.map((art) => (
+                  <tr key={art.id}>
+                    <td className="ad-cell-title">{art.title}</td>
+                    <td className="ad-cell-muted ad-hide-mobile" style={{ fontFamily: 'var(--ad-font)' }}>{art.category}</td>
+                    <td className="ad-cell-muted ad-hide-mobile" style={{ fontFamily: 'var(--ad-font)' }}>{art.date}</td>
+                    <td>
+                      <button
+                        onClick={() => toggleStatus(art.id)}
+                        className={`ad-badge ${art.status === 'published' ? 'ad-badge-green' : 'ad-badge-muted'}`}
+                      >
+                        {art.status}
+                      </button>
+                    </td>
+                    <td className="ad-cell-actions">
+                      <button className="ad-link ad-link-muted">Edit</button>
+                      <button onClick={() => setArticles(articles.filter(a => a.id !== art.id))} className="ad-link ad-link-red">Delete</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </div>
   );

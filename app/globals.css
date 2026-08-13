@@ -1,24 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Cinzel:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
+/* ─────────────────────────────────────────────
+   DESIGN TOKENS — Ultra-Luxury Architectural Palette
+   ───────────────────────────────────────────── */
 @theme {
-  --font-serif: 'Playfair Display', 'Georgia', serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  --font-display: 'Cinzel', serif;
-  
-  --color-forest-bg: #141A13;
-  --color-forest-surface: #1B231A;
-  --color-forest-card: #222C21;
-  --color-forest-border: rgba(197, 168, 128, 0.15);
-  
-  --color-cream: #F2F0E6;
-  --color-cream-muted: #A3A89E;
-  --color-sand: #E2DFD2;
-  
-  --color-gold: #C5A880;
-  --color-gold-light: #E0CAAB;
-  --color-gold-muted: rgba(197, 168, 128, 0.4);
-  --color-olive: #8F9E7B;
+  --font-display: var(--font-display), 'Fraunces', 'Georgia', serif;
+  --font-serif: var(--font-serif), 'Newsreader', 'Georgia', serif;
+  --font-sans: var(--font-sans), 'Inter', system-ui, sans-serif;
+
+  --color-cream: #FBF7EE;
+  --color-forest: #161B14;
+  --color-forest-deep: #0D110C;
+  --color-gold: #D4B07B;
+  --color-gold-bright: #E4BF88;
+  --color-lime: #E2FB4B;
+  --color-ink: #111410;
+
+  --animate-marquee: marquee var(--duration, 40s) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap, 1.5rem)));
+  }
+}
+
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap, 1.5rem)));
+  }
 }
 
 /* ─── Base resets ─── */
@@ -32,159 +49,148 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #141A13;
-  color: #F2F0E6;
-  scroll-behavior: auto; /* Lenis handles smooth scrolling */
+  background-color: #0D110C;
+  color: var(--color-cream);
+  scroll-behavior: auto;
 }
 
 body {
   overflow-x: hidden;
-  background-color: #141A13;
-  color: #F2F0E6;
-  cursor: default;
+  background-color: #0D110C;
+  color: var(--color-cream);
 }
 
-/* Hide default cursor on desktop when custom cursor is active */
-@media (min-width: 1024px) {
-  body, a, button, input, select, textarea {
-    cursor: none !important;
+/* Default system cursor remains visible */
+@media (pointer: fine) {
+  a, button, [data-magnetic] {
+    cursor: pointer;
   }
 }
 
-/* ─── Typography scale ─── */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 1.15;
+/* ─── Typography ─── */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -0.02em;
-  color: #F2F0E6;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 p {
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.7;
-  color: #A3A89E;
 }
 
 /* ─── Selection ─── */
 ::selection {
-  background-color: #C5A880;
-  color: #141A13;
+  background-color: var(--color-gold);
+  color: #0D110C;
+}
+
+/* ─── Section alternation ─── */
+.section-cream {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.section-forest {
+  background-color: #0D110C;
+  color: var(--color-cream);
+}
+
+.section-forest p {
+  color: rgba(251, 247, 238, 0.82);
 }
 
 /* ─── Floating Pill Navigation ─── */
-.floating-pill-header {
+.pill-nav {
   position: fixed;
-  top: 1.5rem;
+  top: 1.25rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
-  width: calc(100% - 3rem);
-  max-width: 680px;
-  height: 3.25rem;
-  background-color: rgba(27, 35, 26, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 168, 128, 0.2);
+  width: calc(100% - 2rem);
+  max-width: 740px;
+  height: 3.5rem;
+  background-color: rgba(13, 17, 12, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 176, 123, 0.35);
   border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.25rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  padding: 0 0.6rem 0 1.25rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.floating-pill-header:hover {
-  border-color: rgba(197, 168, 128, 0.4);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+.pill-nav:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  border-color: rgba(212, 176, 123, 0.6);
 }
 
-/* ─── Custom Follower Cursor ─── */
-.custom-cursor-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  background-color: #C5A880;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease;
-}
-
-.custom-cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(197, 168, 128, 0.5);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.custom-cursor-ring.active {
-  width: 65px;
-  height: 65px;
-  background-color: rgba(197, 168, 128, 0.15);
-  border-color: #C5A880;
-}
-
-.custom-cursor-text {
-  font-family: var(--font-sans);
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: #141A13;
-}
-
-/* ─── Organic Curved Cards (Belgrade Arbor style) ─── */
-.curved-card-lg {
-  border-radius: 2.5rem;
-  overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
-}
-
-.curved-card-asymmetric {
-  border-radius: 3rem 1rem 3rem 3rem;
-  overflow: hidden;
-}
-
-/* ─── Gold Outline Pill Buttons ─── */
-.btn-gold-pill {
+/* ─── Pill CTA button ─── */
+.pill-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.65rem 1.4rem;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
   border-radius: 9999px;
-  border: 1px solid rgba(197, 168, 128, 0.4);
-  background-color: transparent;
-  color: #F2F0E6;
+  border: 1px solid var(--color-gold);
+  background-color: var(--color-gold);
+  color: #0D110C;
   font-family: var(--font-sans);
   font-size: 0.7rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  transition: all 0.4s ease;
+  box-shadow: 0 4px 14px rgba(212, 176, 123, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-gold-pill:hover {
-  background-color: #C5A880;
-  color: #141A13;
-  border-color: #C5A880;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(197, 168, 128, 0.25);
+.pill-cta:hover {
+  background-color: var(--color-gold-bright);
+  border-color: var(--color-gold-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 176, 123, 0.45);
 }
 
-/* ─── Link hover underline-draw effect ─── */
+/* ─── Nav links ─── */
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(251, 247, 238, 0.75);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 0.5rem 0.75rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-gold);
+}
+
+/* ─── Eyebrow label ─── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+}
+
+/* ─── Link underline-draw ─── */
 .link-draw {
   position: relative;
   display: inline-block;
@@ -196,32 +202,11 @@ p {
   left: 0;
   width: 0;
   height: 1px;
-  background-color: #C5A880;
+  background-color: var(--color-gold);
   transition: width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .link-draw:hover::after {
   width: 100%;
-}
-
-/* ─── Preloader ─── */
-.preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #141A13;
-  color: #F2F0E6;
-}
-
-.preloader-counter {
-  font-family: var(--font-serif);
-  font-size: clamp(4rem, 15vw, 12rem);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: #C5A880;
 }
 
 /* ─── Menu overlay ─── */
@@ -229,87 +214,43 @@ p {
   position: fixed;
   inset: 0;
   z-index: 105;
-  background-color: #141A13;
-  color: #F2F0E6;
+  background-color: rgba(13, 17, 12, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: var(--color-cream);
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding: 2rem;
 }
 
-.menu-overlay-link {
-  font-family: var(--font-serif);
+.menu-link {
+  font-family: var(--font-display);
   font-size: clamp(2.5rem, 7vw, 5.5rem);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #F2F0E6;
+  color: var(--color-cream);
   text-decoration: none;
   display: block;
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.menu-overlay-link:hover {
-  color: #C5A880;
-  transform: translateX(15px);
+.menu-link:hover {
+  color: var(--color-gold);
+  transform: translateX(12px);
 }
 
-/* ─── Chapter nav (floating) ─── */
-.chapter-nav {
+/* ─── Scroll progress bar (lime) ─── */
+.scroll-progress {
   position: fixed;
-  right: 2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 40;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.chapter-nav-item {
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: #8F9E7B;
-  text-decoration: none;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  background: none;
-  border: none;
-  text-align: right;
-  padding: 0;
-}
-
-.chapter-nav-item.active {
-  color: #C5A880;
-}
-
-.chapter-nav-item:hover {
-  color: #F2F0E6;
-}
-
-/* ─── Construction tracker ─── */
-.construction-bar {
-  display: flex;
-  width: 100%;
-  height: 6px;
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.construction-segment {
-  height: 100%;
-  transition: background-color 0.3s ease;
-}
-
-.construction-segment.complete {
-  background-color: #C5A880;
-}
-
-.construction-segment.incomplete {
-  background-color: rgba(197, 168, 128, 0.2);
+  top: 0;
+  left: 0;
+  height: 3px;
+  background-color: var(--color-lime);
+  z-index: 110;
+  box-shadow: 0 0 10px var(--color-lime);
+  transition: width 50ms linear;
 }
 
 /* ─── Custom Scrollbar ─── */
@@ -317,12 +258,21 @@ p {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #141A13;
+  background: #0D110C;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2A3628;
+  background: rgba(212, 176, 123, 0.4);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C5A880;
+  background: var(--color-gold);
+}
+
+/* ─── Organic blob shapes ─── */
+.organic-blob {
+  position: absolute;
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.35;
 }

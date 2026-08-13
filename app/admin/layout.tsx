@@ -1,4 +1,5 @@
 import AdminSidebar from '@/components/admin/Sidebar';
+import './admin.css';
 
 export const metadata = {
   title: 'ARCORA Admin Dashboard',
@@ -6,9 +7,9 @@ export const metadata = {
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="bg-[#0A0A0A] text-zinc-100 min-h-screen flex font-mono text-xs">
+    <div className="ad-shell">
       <AdminSidebar />
-      <main className="flex-1 overflow-y-auto p-8 md:p-12">
+      <main className="ad-main">
         {children}
       </main>
     </div>

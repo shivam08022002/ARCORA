@@ -1,0 +1,52 @@
+/* ─── Preloader Scoped Styles ─── */
+.pk-loader-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #0D110C;
+  color: #FBF7EE;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  user-select: none;
+}
+
+.pk-loader-glyph {
+  filter: drop-shadow(0 0 15px rgba(212, 176, 123, 0.3));
+}
+
+.pk-loader-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #D4B07B;
+}
+
+.pk-loader-counter {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 4.5rem);
+  font-weight: 700;
+  color: #FBF7EE;
+  letter-spacing: -0.02em;
+}
+
+.pk-loader-bar-wrap {
+  width: 192px;
+  height: 2px;
+  background-color: rgba(212, 176, 123, 0.2);
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 8px;
+}
+
+.pk-loader-bar-inner {
+  height: 100%;
+  background-color: #D4B07B;
+  transition: width 75ms ease-out;
+  box-shadow: 0 0 10px #D4B07B;
+}

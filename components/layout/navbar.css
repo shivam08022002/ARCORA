@@ -1,0 +1,214 @@
+/* ─── Floating Pill Navigation Scoped Styles ─── */
+.pk-nav-header {
+  position: fixed;
+  top: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  width: calc(100% - 2rem);
+  max-width: 780px;
+  height: 3.5rem;
+  background-color: rgba(13, 17, 12, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 176, 123, 0.35);
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.6rem 0 1.25rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pk-nav-header:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  border-color: rgba(212, 176, 123, 0.6);
+}
+
+.pk-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FBF7EE;
+  text-decoration: none;
+}
+
+.pk-nav-logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: #0D110C;
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.pk-nav-brand:hover .pk-nav-logo-mark {
+  border-color: #D4B07B;
+}
+
+.pk-nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FBF7EE;
+}
+
+.pk-nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (min-width: 768px) {
+  .pk-nav-links {
+    display: flex;
+  }
+}
+
+.pk-nav-link {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(251, 247, 238, 0.75);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  padding: 8px 12px;
+}
+
+.pk-nav-link:hover {
+  color: #D4B07B;
+}
+
+.pk-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pk-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  border: 1px solid #D4B07B;
+  background-color: #D4B07B;
+  color: #0D110C;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(212, 176, 123, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pk-nav-cta:hover {
+  background-color: #E4BF88;
+  border-color: #E4BF88;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 176, 123, 0.45);
+}
+
+.pk-nav-burger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background-color: #0D110C;
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  color: #FBF7EE;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .pk-nav-burger {
+    display: none;
+  }
+}
+
+.pk-nav-burger-line {
+  width: 16px;
+  height: 1px;
+  background-color: #D4B07B;
+  transition: transform 0.3s ease;
+}
+
+/* Full-Screen Mobile Menu Overlay */
+.pk-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 105;
+  background-color: rgba(13, 17, 12, 0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: #FBF7EE;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 32px;
+}
+
+.pk-nav-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+}
+
+.pk-nav-overlay-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  background: none;
+  color: #FBF7EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.pk-nav-overlay-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pk-nav-overlay-link {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FBF7EE;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pk-nav-overlay-link:hover {
+  color: #D4B07B;
+  transform: translateX(12px);
+}
+
+.pk-nav-overlay-link-gold {
+  color: #D4B07B;
+}

@@ -80,26 +80,26 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
   };
 
   return (
-    <form onSubmit={handleSave} className="space-y-12 max-w-4xl pb-24">
+    <form onSubmit={handleSave} className="ad-form-container ad-stack">
       {/* Top Banner */}
-      <div className="flex items-center justify-between border-b border-zinc-800 pb-6">
+      <div className="ad-header">
         <div>
-          <h1 className="text-xl font-bold text-white tracking-wider">
+          <h1 className="ad-header-title">
             {isNew ? 'CREATE NEW PROJECT' : `EDIT: ${title}`}
           </h1>
-          <p className="text-zinc-500 text-xs mt-1">Configure general info, media, location, and milestones</p>
+          <p className="ad-header-subtitle">Configure general info, media, location, and milestones</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="ad-row">
           <button
             type="button"
             onClick={() => setStatus('draft')}
-            className="border border-zinc-700 text-zinc-300 px-4 py-2 text-xs hover:bg-zinc-800 transition-colors"
+            className="ad-btn ad-btn-secondary"
           >
             Save Draft
           </button>
           <button
             type="submit"
-            className="bg-white text-black font-semibold px-5 py-2 text-xs hover:bg-zinc-200 transition-colors"
+            className="ad-btn ad-btn-primary"
           >
             {saved ? 'Saved!' : 'Publish Project'}
           </button>
@@ -107,54 +107,55 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
       </div>
 
       {/* SECTION 1: GENERAL INFORMATION */}
-      <div className="bg-[#141414] border border-zinc-800 p-6 space-y-6">
-        <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-zinc-800 pb-3">
+      <div className="ad-card ad-card-body ad-stack-sm">
+        <h2 className="ad-section-title">
           01. General Information
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="ad-grid-2">
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Title *</label>
+            <label className="ad-input-label">Title *</label>
             <input
               type="text"
               required
               value={title}
               onChange={e => handleTitleChange(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+              className="ad-input"
               placeholder="e.g. Serene Glass Pavilion"
             />
           </div>
 
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Slug *</label>
+            <label className="ad-input-label">Slug *</label>
             <input
               type="text"
               required
               value={slug}
               onChange={e => setSlug(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-zinc-400 outline-none focus:border-zinc-500 font-mono"
+              className="ad-input ad-input-mono"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Subtitle</label>
+          <label className="ad-input-label">Subtitle</label>
           <input
             type="text"
             value={subtitle}
             onChange={e => setSubtitle(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+            className="ad-input"
             placeholder="A short poetic summary..."
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="ad-grid-2">
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Category</label>
+            <label className="ad-input-label">Category</label>
             <select
               value={category}
               onChange={e => setCategory(e.target.value as ProjectCategory)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 cursor-pointer"
+              className="ad-select"
+              style={{ width: '100%' }}
             >
               <option value="residential">Residential</option>
               <option value="commercial">Commercial</option>
@@ -164,11 +165,12 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
           </div>
 
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Status</label>
+            <label className="ad-input-label">Status</label>
             <select
               value={status}
               onChange={e => setStatus(e.target.value as ProjectStatus)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 cursor-pointer"
+              className="ad-select"
+              style={{ width: '100%' }}
             >
               <option value="published">Published</option>
               <option value="draft">Draft</option>
@@ -179,82 +181,82 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
       </div>
 
       {/* SECTION 2: LOCATION & NEARBY PLACES */}
-      <div className="bg-[#141414] border border-zinc-800 p-6 space-y-6">
-        <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-zinc-800 pb-3">
-          02. Location & Nearby Proximity
+      <div className="ad-card ad-card-body ad-stack-sm">
+        <h2 className="ad-section-title">
+          02. Location &amp; Nearby Proximity
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="ad-grid-3">
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Address</label>
+            <label className="ad-input-label">Address</label>
             <input
               type="text"
               value={address}
               onChange={e => setAddress(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+              className="ad-input"
               placeholder="Street Address"
             />
           </div>
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">City</label>
+            <label className="ad-input-label">City</label>
             <input
               type="text"
               value={city}
               onChange={e => setCity(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+              className="ad-input"
               placeholder="e.g. Kyoto"
             />
           </div>
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Country</label>
+            <label className="ad-input-label">Country</label>
             <input
               type="text"
               value={country}
               onChange={e => setCountry(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+              className="ad-input"
               placeholder="e.g. Japan"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="ad-grid-2">
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Latitude Coordinates</label>
+            <label className="ad-input-label">Latitude Coordinates</label>
             <input
               type="number"
               step="any"
               value={lat}
               onChange={e => setLat(parseFloat(e.target.value) || 0)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 font-mono"
+              className="ad-input ad-input-mono"
             />
           </div>
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Longitude Coordinates</label>
+            <label className="ad-input-label">Longitude Coordinates</label>
             <input
               type="number"
               step="any"
               value={lng}
               onChange={e => setLng(parseFloat(e.target.value) || 0)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 font-mono"
+              className="ad-input ad-input-mono"
             />
           </div>
         </div>
 
         {/* Nearby Places List */}
         <div>
-          <div className="flex items-center justify-between mb-3">
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest">Nearby Landmarks (Walk/Drive)</label>
+          <div className="ad-row-between" style={{ marginBottom: 12 }}>
+            <label className="ad-input-label" style={{ marginBottom: 0 }}>Nearby Landmarks (Walk/Drive)</label>
             <button
               type="button"
               onClick={() => setNearbyPlaces([...nearbyPlaces, { name: '', mode: 'walk', minutes: 5 }])}
-              className="text-xs text-zinc-300 hover:text-white underline"
+              className="ad-link ad-link-muted"
             >
               + Add Landmark
             </button>
           </div>
-          <div className="space-y-3">
+          <div className="ad-stack-sm">
             {nearbyPlaces.map((place, idx) => (
-              <div key={idx} className="flex items-center gap-3 bg-zinc-900 p-3 border border-zinc-800">
+              <div key={idx} className="ad-row ad-form-item">
                 <input
                   type="text"
                   placeholder="Landmark Name (e.g. Metro Station)"
@@ -264,7 +266,8 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].name = e.target.value;
                     setNearbyPlaces(next);
                   }}
-                  className="flex-1 bg-transparent text-xs text-white outline-none"
+                  className="ad-input"
+                  style={{ flex: 1 }}
                 />
                 <select
                   value={place.mode}
@@ -273,7 +276,7 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].mode = e.target.value as 'walk' | 'drive';
                     setNearbyPlaces(next);
                   }}
-                  className="bg-zinc-800 text-xs text-white p-1.5 border border-zinc-700"
+                  className="ad-select"
                 >
                   <option value="walk">Walk</option>
                   <option value="drive">Drive</option>
@@ -287,12 +290,13 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].minutes = parseInt(e.target.value) || 0;
                     setNearbyPlaces(next);
                   }}
-                  className="w-20 bg-zinc-800 text-xs text-white p-1.5 border border-zinc-700 text-center"
+                  className="ad-input ad-input-mono"
+                  style={{ width: 80, textAlign: 'center' }}
                 />
                 <button
                   type="button"
                   onClick={() => setNearbyPlaces(nearbyPlaces.filter((_, i) => i !== idx))}
-                  className="text-red-400 text-xs hover:text-red-300"
+                  className="ad-link ad-link-red"
                 >
                   ✕
                 </button>
@@ -303,119 +307,121 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
       </div>
 
       {/* SECTION 3: DESCRIPTIONS */}
-      <div className="bg-[#141414] border border-zinc-800 p-6 space-y-6">
-        <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-zinc-800 pb-3">
-          03. Descriptions & Narrative
+      <div className="ad-card ad-card-body ad-stack-sm">
+        <h2 className="ad-section-title">
+          03. Descriptions &amp; Narrative
         </h2>
 
         <div>
-          <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Tagline</label>
+          <label className="ad-input-label">Tagline</label>
           <input
             type="text"
             value={tagline}
             onChange={e => setTagline(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+            className="ad-input"
             placeholder="A single sentence tagline..."
           />
         </div>
 
         <div>
-          <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Short Summary</label>
+          <label className="ad-input-label">Short Summary</label>
           <textarea
             rows={2}
             value={summary}
             onChange={e => setSummary(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 resize-none"
+            className="ad-textarea"
+            style={{ resize: 'none' }}
             placeholder="Executive summary..."
           />
         </div>
 
         <div>
-          <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Full Project Description</label>
+          <label className="ad-input-label">Full Project Description</label>
           <textarea
             rows={5}
             value={fullDesc}
             onChange={e => setFullDesc(e.target.value)}
-            className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 resize-y"
+            className="ad-textarea"
+            style={{ resize: 'vertical' }}
             placeholder="Complete narrative detailing architectural intent, material selection, climate strategy..."
           />
         </div>
       </div>
 
       {/* SECTION 4: DETAILS & SPECS */}
-      <div className="bg-[#141414] border border-zinc-800 p-6 space-y-6">
-        <h2 className="text-sm font-bold text-white uppercase tracking-wider border-b border-zinc-800 pb-3">
-          04. Technical Details & Specifications
+      <div className="ad-card ad-card-body ad-stack-sm">
+        <h2 className="ad-section-title">
+          04. Technical Details &amp; Specifications
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="ad-grid-3">
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Year Completed</label>
+            <label className="ad-input-label">Year Completed</label>
             <input
               type="number"
               value={yearCompleted}
               onChange={e => setYearCompleted(e.target.value ? parseInt(e.target.value) : '')}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 font-mono"
-              placeholder="e.g. 2024 (leave blank if construction)"
+              className="ad-input ad-input-mono"
+              placeholder="e.g. 2024"
             />
           </div>
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Site Area (Sq Ft)</label>
+            <label className="ad-input-label">Site Area (Sq Ft)</label>
             <input
               type="number"
               value={siteArea}
               onChange={e => setSiteArea(parseInt(e.target.value) || 0)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 font-mono"
+              className="ad-input ad-input-mono"
             />
           </div>
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Built-Up Area (Sq Ft)</label>
+            <label className="ad-input-label">Built-Up Area (Sq Ft)</label>
             <input
               type="number"
               value={builtArea}
               onChange={e => setBuiltArea(parseInt(e.target.value) || 0)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500 font-mono"
+              className="ad-input ad-input-mono"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="ad-grid-2">
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Client</label>
+            <label className="ad-input-label">Client</label>
             <input
               type="text"
               value={client}
               onChange={e => setClient(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+              className="ad-input"
               placeholder="e.g. Private / Municipality"
             />
           </div>
           <div>
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest mb-2">Principal Architect</label>
+            <label className="ad-input-label">Principal Architect</label>
             <input
               type="text"
               value={principalArchitect}
               onChange={e => setPrincipalArchitect(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-800 p-3 text-xs text-white outline-none focus:border-zinc-500"
+              className="ad-input"
             />
           </div>
         </div>
 
         {/* Specifications List */}
         <div>
-          <div className="flex items-center justify-between mb-3">
-            <label className="block text-[10px] text-zinc-400 uppercase tracking-widest">Specifications List</label>
+          <div className="ad-row-between" style={{ marginBottom: 12 }}>
+            <label className="ad-input-label" style={{ marginBottom: 0 }}>Specifications List</label>
             <button
               type="button"
               onClick={() => setSpecifications([...specifications, { label: '', value: '' }])}
-              className="text-xs text-zinc-300 hover:text-white underline"
+              className="ad-link ad-link-muted"
             >
               + Add Specification
             </button>
           </div>
-          <div className="space-y-3">
+          <div className="ad-stack-sm">
             {specifications.map((spec, idx) => (
-              <div key={idx} className="flex items-center gap-3 bg-zinc-900 p-3 border border-zinc-800">
+              <div key={idx} className="ad-row ad-form-item">
                 <input
                   type="text"
                   placeholder="Label (e.g. Structure)"
@@ -425,7 +431,8 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].label = e.target.value;
                     setSpecifications(next);
                   }}
-                  className="w-1/3 bg-transparent text-xs text-white outline-none border-b border-zinc-800"
+                  className="ad-input"
+                  style={{ width: '33%' }}
                 />
                 <input
                   type="text"
@@ -436,12 +443,13 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].value = e.target.value;
                     setSpecifications(next);
                   }}
-                  className="flex-1 bg-transparent text-xs text-white outline-none border-b border-zinc-800"
+                  className="ad-input"
+                  style={{ flex: 1 }}
                 />
                 <button
                   type="button"
                   onClick={() => setSpecifications(specifications.filter((_, i) => i !== idx))}
-                  className="text-red-400 text-xs hover:text-red-300"
+                  className="ad-link ad-link-red"
                 >
                   ✕
                 </button>
@@ -453,23 +461,23 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
 
       {/* SECTION 5: CONSTRUCTION MILESTONES (SHOWN ONLY IF UNDER_CONSTRUCTION) */}
       {status === 'under_construction' && (
-        <div className="bg-[#141414] border border-amber-900/60 p-6 space-y-6">
-          <h2 className="text-sm font-bold text-amber-400 uppercase tracking-wider border-b border-zinc-800 pb-3">
+        <div className="ad-card ad-card-body ad-stack-sm" style={{ borderColor: 'rgba(255,183,77,0.3)' }}>
+          <h2 className="ad-section-title ad-section-title-amber">
             05. Construction Milestones (Under Construction Mode)
           </h2>
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-xs text-zinc-400">Track milestone weights (%) and completion status.</p>
+          <div className="ad-row-between" style={{ marginBottom: 12 }}>
+            <p style={{ fontSize: 12, color: 'var(--ad-text-muted)' }}>Track milestone weights (%) and completion status.</p>
             <button
               type="button"
               onClick={() => setMilestones([...milestones, { label: '', weightPercent: 10, complete: false }])}
-              className="text-xs text-amber-400 hover:underline"
+              className="ad-link ad-link-blue"
             >
               + Add Milestone
             </button>
           </div>
-          <div className="space-y-3">
+          <div className="ad-stack-sm">
             {milestones.map((m, idx) => (
-              <div key={idx} className="flex items-center gap-3 bg-zinc-900 p-3 border border-zinc-800">
+              <div key={idx} className="ad-row ad-form-item">
                 <input
                   type="checkbox"
                   checked={m.complete}
@@ -478,7 +486,7 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].complete = e.target.checked;
                     setMilestones(next);
                   }}
-                  className="accent-emerald-500 cursor-pointer"
+                  className="ad-checkbox"
                 />
                 <input
                   type="text"
@@ -489,7 +497,8 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].label = e.target.value;
                     setMilestones(next);
                   }}
-                  className="flex-1 bg-transparent text-xs text-white outline-none"
+                  className="ad-input"
+                  style={{ flex: 1 }}
                 />
                 <input
                   type="number"
@@ -500,12 +509,13 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].weightPercent = parseInt(e.target.value) || 0;
                     setMilestones(next);
                   }}
-                  className="w-20 bg-zinc-800 text-xs text-white p-1.5 border border-zinc-700 text-center"
+                  className="ad-input ad-input-mono"
+                  style={{ width: 80, textAlign: 'center' }}
                 />
                 <button
                   type="button"
                   onClick={() => setMilestones(milestones.filter((_, i) => i !== idx))}
-                  className="text-red-400 text-xs"
+                  className="ad-link ad-link-red"
                 >
                   ✕
                 </button>
@@ -516,33 +526,35 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
       )}
 
       {/* SECTION 6: HIGHLIGHTS EDITOR */}
-      <div className="bg-[#141414] border border-zinc-800 p-6 space-y-6">
-        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider">
+      <div className="ad-card ad-card-body ad-stack-sm">
+        <div className="ad-row-between" style={{ borderBottom: '1px solid var(--ad-border)', paddingBottom: 12, marginBottom: 16 }}>
+          <h2 className="ad-section-title" style={{ borderBottom: 'none', paddingBottom: 0, marginBottom: 0 }}>
             06. Architectural Highlights
           </h2>
           <button
             type="button"
             onClick={() => setHighlights([...highlights, { image: '/images/projects/sgp-highlight-1.jpg', title: '', blurb: '' }])}
-            className="text-xs text-zinc-300 hover:text-white underline"
+            className="ad-link ad-link-muted"
           >
             + Add Highlight
           </button>
         </div>
-        <div className="space-y-4">
+        <div className="ad-stack-sm">
           {highlights.map((item, idx) => (
-            <div key={idx} className="bg-zinc-900 p-4 border border-zinc-800 space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] text-zinc-500 uppercase font-mono">Highlight #{idx + 1}</span>
+            <div key={idx} className="ad-highlight-card ad-stack-sm">
+              <div className="ad-row-between">
+                <span style={{ fontSize: 10, color: 'var(--ad-text-dim)', textTransform: 'uppercase', fontFamily: 'var(--ad-font)' }}>
+                  Highlight #{idx + 1}
+                </span>
                 <button
                   type="button"
                   onClick={() => setHighlights(highlights.filter((_, i) => i !== idx))}
-                  className="text-red-400 text-xs"
+                  className="ad-link ad-link-red"
                 >
                   Remove
                 </button>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="ad-grid-2">
                 <input
                   type="text"
                   placeholder="Highlight Title"
@@ -552,7 +564,7 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].title = e.target.value;
                     setHighlights(next);
                   }}
-                  className="bg-zinc-800 border border-zinc-700 p-2 text-xs text-white outline-none"
+                  className="ad-input"
                 />
                 <input
                   type="text"
@@ -563,7 +575,7 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                     next[idx].image = e.target.value;
                     setHighlights(next);
                   }}
-                  className="bg-zinc-800 border border-zinc-700 p-2 text-xs text-white outline-none font-mono"
+                  className="ad-input ad-input-mono"
                 />
               </div>
               <textarea
@@ -575,7 +587,8 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
                   next[idx].blurb = e.target.value;
                   setHighlights(next);
                 }}
-                className="w-full bg-zinc-800 border border-zinc-700 p-2 text-xs text-white outline-none resize-none"
+                className="ad-textarea"
+                style={{ resize: 'none' }}
               />
             </div>
           ))}
@@ -583,17 +596,17 @@ export default function ProjectForm({ initialData, isNew = false }: ProjectFormP
       </div>
 
       {/* SAVE BUTTONS */}
-      <div className="flex items-center justify-end gap-4 border-t border-zinc-800 pt-6">
+      <div className="ad-row" style={{ justifySelf: 'flex-end', justifyContent: 'flex-end', paddingTop: 24, borderTop: '1px solid var(--ad-border)' }}>
         <button
           type="button"
           onClick={() => router.push('/admin/projects')}
-          className="border border-zinc-700 text-zinc-400 px-5 py-2.5 text-xs hover:bg-zinc-800 transition-colors"
+          className="ad-btn ad-btn-secondary"
         >
           Cancel
         </button>
         <button
           type="submit"
-          className="bg-white text-black font-bold px-8 py-2.5 text-xs hover:bg-zinc-200 transition-colors"
+          className="ad-btn ad-btn-primary"
         >
           {saved ? 'Saved!' : 'Save & Publish'}
         </button>

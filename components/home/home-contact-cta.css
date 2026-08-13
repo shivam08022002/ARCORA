@@ -1,0 +1,76 @@
+/* ─── Home Contact CTA Scoped Styles (Tight Gaps) ─── */
+.pk-cta-section {
+  background-color: #0D110C;
+  color: #FBF7EE;
+  padding: 48px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(212, 176, 123, 0.15);
+}
+
+@media (min-width: 768px) {
+  .pk-cta-section {
+    padding: 64px 48px;
+  }
+}
+
+.pk-cta-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.pk-cta-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4B07B;
+}
+
+.pk-cta-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #FBF7EE;
+}
+
+.pk-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 9999px;
+  background-color: #D4B07B;
+  border: 1px solid #D4B07B;
+  color: #0D110C;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(212, 176, 123, 0.35);
+  transition: all 0.3s ease;
+}
+
+.pk-cta-btn:hover {
+  background-color: #E4BF88;
+  border-color: #E4BF88;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(212, 176, 123, 0.5);
+}
+
+.pk-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, rgba(212, 176, 123, 0.25), transparent);
+}

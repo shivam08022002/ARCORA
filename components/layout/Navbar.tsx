@@ -1,87 +1,145 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import MenuOverlay from './MenuOverlay';
-import ContactModal from '@/components/shared/ContactModal';
+import Image from 'next/image';
+import { useContact } from '@/context/ContactContext';
+import './navbar.css';
 
-export default function Navbar() {
+interface NavbarProps {
+  onOpenContact?: () => void;
+}
+
+export default function Navbar({ onOpenContact }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
-  const pathname = usePathname();
+  const contactContext = useContact();
 
-  // Close menu on route change
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  // Prevent body scroll when menu/contact is open
-  useEffect(() => {
-    document.body.style.overflow = menuOpen || contactOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [menuOpen, contactOpen]);
+  const handleInquire = () => {
+    if (onOpenContact) {
+      onOpenContact();
+    } else {
+      contactContext.openContact();
+    }
+  };
 
   return (
     <>
-      {/* Floating Pill Header - Belgrade Arbor Style */}
-      <header className="floating-pill-header" style={{ zIndex: menuOpen ? 110 : 100 }}>
-        {/* Left: MENU Button */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="flex items-center gap-2.5 text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-[#F2F0E6] hover:text-[#C5A880] transition-colors cursor-pointer group"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-          data-cursor-text="MENU"
-        >
-          <div className="flex flex-col justify-between w-6 h-[8px] relative">
-            <span
-              className={`block h-[1px] w-full bg-[#C5A880] transition-all duration-500 origin-center ${
-                menuOpen ? 'rotate-45 translate-y-[3.5px]' : ''
-              }`}
-            />
-            <span
-              className={`block h-[1px] w-full bg-[#C5A880] transition-all duration-500 origin-center ${
-                menuOpen ? '-rotate-45 -translate-y-[3.5px]' : ''
-              }`}
+      {/* Floating Pill Nav Bar */}
+      <header className="pk-nav-header">
+        {/* Brand Logo / Mark */}
+        <Link href="/#home" className="pk-nav-brand" data-magnetic style={{ display: 'flex', alignItems: 'center' }}>
+          <div style={{ position: 'relative', width: 110, height: 32 }}>
+            <Image
+              src="/site-logo.png"
+              alt="ARCORA"
+              fill
+              className="object-contain"
+              priority
             />
           </div>
-          <span className="hidden sm:inline">{menuOpen ? 'CLOSE' : 'MENU'}</span>
-        </button>
-
-        {/* Center: ARCORA Gold Emblem */}
-        <Link
-          href="/"
-          className="flex items-center gap-2 group"
-          data-cursor-text="HOME"
-        >
-          {/* Architectural Emblem Icon */}
-          <svg width="22" height="22" viewBox="0 0 35 35" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#C5A880] group-hover:scale-110 transition-transform duration-300">
-            <path d="M17.5 0L35 35H0L17.5 0Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.5"/>
-            <path d="M17.5 10L28 31H7L17.5 10Z" stroke="currentColor" strokeWidth="1.5"/>
-            <circle cx="17.5" cy="22" r="3" fill="currentColor"/>
-          </svg>
-          <span className="font-serif text-sm tracking-[0.25em] font-medium text-[#F2F0E6] group-hover:text-[#C5A880] transition-colors">
-            ARCORA
-          </span>
         </Link>
 
-        {/* Right: INQUIRE → Gold Pill Button */}
-        <button
-          onClick={() => setContactOpen(true)}
-          className="btn-gold-pill group py-1.5 px-4 text-[10px]"
-          data-cursor-text="INQUIRE"
-        >
-          <span>INQUIRE</span>
-          <span className="group-hover:translate-x-1 transition-transform duration-300">→</span>
-        </button>
+        {/* Desktop Nav Links */}
+        <nav className="pk-nav-links" aria-label="Main navigation">
+          <Link href="/#projects" className="pk-nav-link" data-magnetic>Projects</Link>
+          <Link href="/#services" className="pk-nav-link" data-magnetic>Services</Link>
+          <Link href="/#team" className="pk-nav-link" data-magnetic>Team</Link>
+          <Link href="/#studio" className="pk-nav-link" data-magnetic>Studio</Link>
+          <Link href="/#journal" className="pk-nav-link" data-magnetic>Journal</Link>
+          <Link href="/#about" className="pk-nav-link" data-magnetic>About</Link>
+        </nav>
+
+        {/* Right CTA / Mobile Menu Trigger */}
+        <div className="pk-nav-actions">
+          <button
+            onClick={handleInquire}
+            className="pk-nav-cta"
+            data-magnetic
+          >
+            Inquire
+          </button>
+
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="pk-nav-burger"
+            aria-label="Toggle menu"
+          >
+            <span
+              className="pk-nav-burger-line"
+              style={{ transform: menuOpen ? 'rotate(45deg) translateY(3.5px)' : 'none' }}
+            />
+            <span
+              className="pk-nav-burger-line"
+              style={{ transform: menuOpen ? 'rotate(-45deg) translateY(-3.5px)' : 'none' }}
+            />
+          </button>
+        </div>
       </header>
 
-      {/* Menu Overlay */}
-      <MenuOverlay isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
-
-      {/* Contact Modal */}
-      <ContactModal isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+      {/* Full-Screen Mobile Overlay Menu */}
+      {menuOpen && (
+        <div className="pk-nav-overlay">
+          <div className="pk-nav-overlay-header">
+            <span className="eyebrow" style={{ color: '#D4B07B', fontSize: 12 }}>MENU</span>
+            <button
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-close"
+            >
+              ✕
+            </button>
+          </div>
+          <nav className="pk-nav-overlay-menu">
+            <Link
+              href="/#projects"
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-link"
+            >
+              Projects
+            </Link>
+            <Link
+              href="/#services"
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-link"
+            >
+              Services
+            </Link>
+            <Link
+              href="/#team"
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-link"
+            >
+              Team
+            </Link>
+            <Link
+              href="/#studio"
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-link"
+            >
+              Studio
+            </Link>
+            <Link
+              href="/#journal"
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-link"
+            >
+              Journal
+            </Link>
+            <Link
+              href="/#about"
+              onClick={() => setMenuOpen(false)}
+              className="pk-nav-overlay-link"
+            >
+              About
+            </Link>
+            <button
+              onClick={() => { setMenuOpen(false); handleInquire(); }}
+              className="pk-nav-overlay-link pk-nav-overlay-link-gold"
+            >
+              Inquire →
+            </button>
+          </nav>
+        </div>
+      )}
     </>
   );
 }

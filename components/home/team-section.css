@@ -1,0 +1,249 @@
+/* ─── Team Section Scoped Standard CSS (No Tailwind) ─── */
+.pk-team-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: #0D110C;
+  color: #FBF7EE;
+  padding: 64px 20px;
+  border-top: 1px solid rgba(212, 176, 123, 0.15);
+}
+
+@media (min-width: 768px) {
+  .pk-team-section {
+    padding: 88px 48px;
+  }
+}
+
+.pk-team-vector-bg {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: rgba(212, 176, 123, 0.1);
+  pointer-events: none;
+}
+
+.pk-team-container {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 1024px) {
+  .pk-team-container {
+    padding: 0 32px;
+  }
+}
+
+/* Header */
+.pk-team-header {
+  max-width: 800px;
+  margin: 0 auto 48px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pk-team-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background-color: #161B14;
+  border: 1px solid rgba(212, 176, 123, 0.4);
+  color: #D4B07B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.pk-team-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4B07B;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.pk-team-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  color: #FBF7EE;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.pk-team-title-spark {
+  position: absolute;
+  top: -12px;
+  right: -32px;
+  z-index: -1;
+  width: 96px;
+  color: rgba(212, 176, 123, 0.2);
+}
+
+.pk-team-subtitle {
+  max-width: 640px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(251, 247, 238, 0.75);
+  line-height: 1.7;
+}
+
+/* Fixed 4 Member Grid (Standard CSS) */
+.pk-team-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .pk-team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pk-team-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pk-team-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.pk-team-card-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: #141A12;
+  border: 1px solid rgba(212, 176, 123, 0.3);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pk-team-card:hover .pk-team-card-frame {
+  border-color: #D4B07B;
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
+
+.pk-team-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: all 0.5s ease;
+}
+
+.pk-team-card:hover .pk-team-avatar {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+.pk-team-card-panel {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  background-color: rgba(13, 17, 12, 0.9);
+  backdrop-filter: blur(12px);
+  padding: 14px;
+  border-top: 1px solid rgba(212, 176, 123, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pk-team-card-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #FBF7EE;
+  transition: color 0.3s ease;
+}
+
+.pk-team-card:hover .pk-team-card-name {
+  color: #D4B07B;
+}
+
+.pk-team-card-role {
+  color: #D4B07B;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pk-team-card-loc {
+  color: rgba(251, 247, 238, 0.6);
+  font-family: var(--font-sans);
+  font-size: 10px;
+}
+
+/* Quote Block */
+.pk-team-quote-block {
+  max-width: 768px;
+  margin: 64px auto 0 auto;
+  padding: 0 24px;
+  text-align: center;
+}
+
+.pk-team-quote-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 300;
+  color: #FBF7EE;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.pk-team-quote-author {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pk-team-quote-avatar {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  overflow: hidden;
+  border: 2px solid #D4B07B;
+}
+
+.pk-team-author-name {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: #FBF7EE;
+}
+
+.pk-team-author-sub {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #D4B07B;
+}

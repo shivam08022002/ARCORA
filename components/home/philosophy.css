@@ -1,0 +1,65 @@
+/* ─── Philosophy Section Scoped Styles (Tight Gaps) ─── */
+.pk-phil-section {
+  background-color: #0D110C;
+  color: #FBF7EE;
+  padding: 48px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .pk-phil-section {
+    padding: 64px 32px;
+  }
+}
+
+.pk-phil-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.pk-phil-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #D4B07B;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.pk-phil-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #FBF7EE;
+  letter-spacing: -0.02em;
+}
+
+.pk-phil-footer {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pk-phil-line {
+  width: 28px;
+  height: 1px;
+  background-color: rgba(212, 176, 123, 0.5);
+}
+
+.pk-phil-principle {
+  font-size: 10px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: rgba(212, 176, 123, 0.6);
+}

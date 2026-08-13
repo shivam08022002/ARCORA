@@ -1,170 +1,156 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import gsap from 'gsap';
+import { ArrowRight } from 'lucide-react';
+import { useContact } from '@/context/ContactContext';
+import { MagneticText } from '@/components/ui/morphing-cursor';
+import './hero.css';
 
 export default function Hero() {
-  const card1Ref = useRef<HTMLDivElement>(null);
-  const card2Ref = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const lineArtRef = useRef<SVGSVGElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const { openContact } = useContact();
 
-  // Parallax 3D tilt effect on hover over cards
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>, cardRef: React.RefObject<HTMLDivElement | null>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    gsap.to(cardRef.current, {
-      rotateY: x * 0.04,
-      rotateX: -y * 0.04,
-      transformPerspective: 1000,
-      duration: 0.5,
-      ease: 'power2.out',
-    });
-  };
+  useEffect(() => {
+    const tl = gsap.timeline({ delay: 2 });
 
-  const handleCardMouseLeave = (cardRef: React.RefObject<HTMLDivElement | null>) => {
-    if (!cardRef.current) return;
-    gsap.to(cardRef.current, {
-      rotateY: 0,
-      rotateX: 0,
-      duration: 0.8,
-      ease: 'power3.out',
+    tl.to(videoRef.current, {
+      opacity: 1,
+      duration: 1.8,
+      ease: 'power2.inOut',
+    }, 0);
+
+    tl.to(lineArtRef.current, {
+      opacity: 0,
+      duration: 1.4,
+      ease: 'power2.in',
+    }, 0.4);
+
+    tl.to(overlayRef.current, {
+      opacity: 1,
+      duration: 1.4,
+      ease: 'power2.in',
+    }, 0.6);
+
+    if (contentRef.current) {
+      const els = contentRef.current.querySelectorAll('.hero-animate');
+      tl.fromTo(els,
+        { y: 40, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.9, stagger: 0.1, ease: 'power3.out' },
+        1.2
+      );
+    }
+
+    gsap.to(videoRef.current, {
+      scale: 1.08,
+      duration: 22,
+      ease: 'none',
+      repeat: -1,
+      yoyo: true,
     });
-  };
+  }, []);
 
   return (
-    <section className="relative min-h-screen pt-36 pb-20 px-6 md:px-12 bg-[#141A13] text-[#F2F0E6] overflow-hidden flex flex-col justify-between">
-      {/* Background Soft Atmospheric Lighting */}
-      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#222E21] rounded-full blur-[140px] pointer-events-none opacity-50" />
-      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-[#1E281D] rounded-full blur-[120px] pointer-events-none opacity-60" />
-
-      {/* Decorative Gold Flourish Line */}
+    <section ref={sectionRef} className="pk-hero-section">
+      {/* Layer 1: Line-art architectural elevation */}
       <svg
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[300px] pointer-events-none opacity-40 z-0"
-        viewBox="0 0 800 300"
+        ref={lineArtRef}
+        className="absolute inset-0 w-full h-full z-[1]"
+        viewBox="0 0 1440 900"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid slice"
       >
-        <path
-          d="M 50 250 C 250 50, 550 50, 750 200"
-          stroke="url(#goldGradient)"
-          strokeWidth="1.5"
-          fill="none"
-        />
-        <defs>
-          <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#C5A880" stopOpacity="0.1" />
-            <stop offset="50%" stopColor="#C5A880" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#C5A880" stopOpacity="0.1" />
-          </linearGradient>
-        </defs>
+        <line x1="0" y1="680" x2="1440" y2="680" stroke="#D4B07B" strokeWidth="0.5" opacity="0.4"/>
+        <rect x="320" y="340" width="800" height="340" fill="none" stroke="#D4B07B" strokeWidth="1" opacity="0.5"/>
+        <line x1="280" y1="340" x2="720" y2="200" stroke="#D4B07B" strokeWidth="0.8" opacity="0.6"/>
+        <line x1="720" y1="200" x2="1160" y2="340" stroke="#D4B07B" strokeWidth="0.8" opacity="0.6"/>
+        {[400, 520, 640, 760, 880, 1000].map((x, i) => (
+          <rect key={i} x={x} y="400" width="40" height="180" fill="none" stroke="#D4B07B" strokeWidth="0.6" opacity="0.4"/>
+        ))}
+        <rect x="680" y="500" width="80" height="180" fill="none" stroke="#D4B07B" strokeWidth="0.8" opacity="0.5"/>
+        <line x1="320" y1="720" x2="1120" y2="720" stroke="#bcbcbc" strokeWidth="0.4" strokeDasharray="4 4"/>
+        <text x="720" y="740" textAnchor="middle" fill="#bcbcbc" fontSize="10" fontFamily="Inter, sans-serif" opacity="0.6">24.00m</text>
+        {[200, 1280].map((x, i) => (
+          <g key={`tree-${i}`}>
+            <line x1={x} y1="580" x2={x} y2="680" stroke="#D4B07B" strokeWidth="0.6" opacity="0.35"/>
+            <circle cx={x} cy="560" r="30" fill="none" stroke="#D4B07B" strokeWidth="0.6" opacity="0.3"/>
+            <circle cx={x} cy="540" r="20" fill="none" stroke="#D4B07B" strokeWidth="0.5" opacity="0.25"/>
+          </g>
+        ))}
+        <text x="260" y="500" fill="#D4B07B" fontSize="9" fontFamily="Inter, sans-serif" opacity="0.5" transform="rotate(-90, 260, 500)">ELEVATION — SOUTH</text>
       </svg>
 
-      {/* Main Grid Content */}
-      <div className="max-w-[1400px] mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center my-auto">
-        {/* Left Column: Editorial Headline & Actions */}
-        <div className="lg:col-span-6 space-y-8">
-          {/* Subtitle Tag */}
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-[#C5A880]" />
-            <span className="text-[11px] font-sans font-medium uppercase tracking-[0.25em] text-[#8F9E7B]">
-              ARCORA ARCHITECTURE STUDIO
-            </span>
-          </div>
-
-          {/* Large Serif Headline - Belgrade Arbor Inspired */}
-          <h1 className="font-serif text-[clamp(2.2rem,4.5vw,4.2rem)] leading-[1.18] tracking-[-0.02em] text-[#F2F0E6]">
-            The visual identity of ARCORA is defined by an elegant facade inspired by the form of a tree canopy, a symbol of growth, balance, and longevity.
-          </h1>
-
-          {/* Actions & Buttons */}
-          <div className="flex flex-wrap items-center gap-6 pt-4">
-            <Link
-              href="/work"
-              className="btn-gold-pill group py-3 px-6 text-xs flex items-center gap-3"
-              data-cursor-text="EXPLORE"
-            >
-              <span>EXPLORE IN 3D</span>
-              {/* 3D Cube Icon */}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[#C5A880] group-hover:text-[#141A13] transition-colors">
-                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M2 17L12 22L22 17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                <path d="M2 12L12 17L22 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </Link>
-
-            <Link
-              href="/about"
-              className="text-xs font-sans uppercase tracking-[0.2em] text-[#8F9E7B] hover:text-[#C5A880] transition-colors link-draw"
-            >
-              Studio Philosophy →
-            </Link>
-          </div>
-        </div>
-
-        {/* Right Column: Asymmetric Organic Curved Image Cards */}
-        <div className="lg:col-span-6 relative flex flex-col sm:flex-row items-center justify-end gap-6">
-          {/* Smaller Bottom Floating Card */}
-          <div
-            ref={card1Ref}
-            onMouseMove={(e) => handleCardMouseMove(e, card1Ref)}
-            onMouseLeave={() => handleCardMouseLeave(card1Ref)}
-            className="w-full sm:w-[240px] aspect-[3/4] relative bg-[#1B231A] border border-[#C5A880]/20 rounded-[2.5rem] overflow-hidden shadow-2xl self-end -mb-8 z-20 transition-all duration-300 hover:border-[#C5A880]/50"
-            data-cursor-text="VIEW"
-          >
-            <Image
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85"
-              alt="Architectural details"
-              fill
-              className="object-cover transition-transform duration-700 hover:scale-110"
-              sizes="300px"
-            />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent p-5 text-white">
-              <span className="text-[9px] font-mono uppercase tracking-widest text-[#C5A880]">INTERIOR CANOPY</span>
-              <p className="font-serif text-sm">Serene Pavilion</p>
-            </div>
-          </div>
-
-          {/* Main Large Asymmetric Curved Card */}
-          <div
-            ref={card2Ref}
-            onMouseMove={(e) => handleCardMouseMove(e, card2Ref)}
-            onMouseLeave={() => handleCardMouseLeave(card2Ref)}
-            className="w-full sm:w-[380px] aspect-[3/4] relative bg-[#1B231A] border border-[#C5A880]/30 rounded-[3rem] overflow-hidden shadow-2xl z-10 transition-all duration-300 hover:border-[#C5A880]/60"
-            data-cursor-text="VIEW"
-          >
-            <Image
-              src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85"
-              alt="Belgrade Arbor inspired main facade"
-              fill
-              className="object-cover transition-transform duration-700 hover:scale-110"
-              sizes="400px"
-              priority
-            />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-6 text-white">
-              <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#C5A880]">FEATURED STRUCTURE</span>
-              <h3 className="font-serif text-2xl text-[#F2F0E6]">Belgrade Arbor Residence</h3>
-              <p className="text-xs font-light text-[#A3A89E] mt-1">Kyoto, Japan • 2026</p>
-            </div>
-          </div>
-        </div>
+      {/* Layer 2: Background video */}
+      <div className="pk-hero-video-wrap">
+        <video
+          ref={videoRef}
+          autoPlay muted loop playsInline preload="auto"
+          className="pk-hero-video"
+        >
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
       </div>
 
-      {/* Bottom Progress Bar & Scroll Cue */}
-      <div className="max-w-[1400px] mx-auto w-full relative z-10 flex items-center justify-between pt-12 border-t border-[#C5A880]/15">
-        <div className="flex items-center gap-4">
-          <div className="w-24 h-[2px] bg-[#2A3628] relative overflow-hidden">
-            <div className="h-full bg-[#C5A880] w-1/3 animate-pulse" />
+      {/* Layer 3: Gradient Overlay */}
+      <div ref={overlayRef} className="pk-hero-overlay" />
+
+      {/* Layer 4: Content */}
+      <div ref={contentRef} className="pk-hero-content">
+        <div className="pk-hero-text-block">
+          {/* Badge */}
+          <div className="hero-animate pk-hero-badge">
+            <svg width="14" height="14" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="10" r="4" fill="#D4B07B"/>
+              <circle cx="12" cy="16" r="3.5" fill="#D4B07B" opacity="0.7"/>
+              <circle cx="28" cy="16" r="3.5" fill="#D4B07B" opacity="0.7"/>
+              <rect x="19" y="24" width="2" height="12" rx="1" fill="#D4B07B" opacity="0.6"/>
+            </svg>
+            <span className="eyebrow" style={{ color: '#D4B07B', fontSize: 11 }}>ARCORA Architecture Studio</span>
           </div>
-          <span className="text-[10px] font-mono text-[#8F9E7B]">01</span>
+
+          <h1 className="pk-hero-title hero-animate">
+            Architecture defined by place,{' '}
+            <em style={{ fontStyle: 'italic', fontFamily: 'var(--font-serif)', fontWeight: 300, color: '#D4B07B' }}>material honesty</em>, and the patience of time.
+          </h1>
+
+          <div className="hero-animate" style={{ margin: '16px 0 24px 0' }}>
+            <MagneticText text="ARCORA ARCHITECTURE" hoverText="PASSIVE ELEGANCE" />
+          </div>
+
+          <div className="pk-hero-actions hero-animate">
+            <Link
+              href="#projects"
+              className="pk-hero-cta"
+              data-magnetic
+            >
+              <span>Explore 7 Featured Projects</span>
+              <ArrowRight size={14} />
+            </Link>
+            <button
+              onClick={openContact}
+              className="pk-hero-secondary-link"
+              data-magnetic
+              style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+            >
+              Inquire About a Project →
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-[#8F9E7B]">
-          <span>SCROLL TO EXPLORE</span>
-          <span className="text-[#C5A880]">↓</span>
+        {/* Scroll cue */}
+        <div className="pk-hero-scroll-cue hero-animate">
+          <div className="pk-hero-scroll-bar">
+            <div className="pk-hero-scroll-bar-inner" />
+          </div>
+          <span className="pk-hero-scroll-text">
+            Scroll to explore
+          </span>
         </div>
       </div>
     </section>
