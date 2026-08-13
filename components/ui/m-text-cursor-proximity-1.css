@@ -1,0 +1,92 @@
+/* ─────────────────────────────────────────────────────────────
+   Text Cursor Proximity - Pure Standard CSS (No Tailwind)
+   ───────────────────────────────────────────────────────────── */
+
+/* Demo Container Wrapper */
+.tcp-demo-wrapper {
+  display: flex;
+  min-height: 300px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scale Component Container */
+.tcp-scale-container {
+  display: flex;
+  min-height: 12.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  text-align: center;
+}
+
+/* Subtitle / Caption text */
+.tcp-caption {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.875rem;
+  color: rgba(251, 247, 238, 0.6);
+  margin: 0;
+}
+
+/* Heading / Title Proximity Text */
+.tcp-heading {
+  font-family: var(--font-display, system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  letter-spacing: -0.025em;
+  color: #FBF7EE;
+}
+
+/* Proximity Text Container Engine */
+.text-proximity-container {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+/* Individual Word Wrapper */
+.text-proximity-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Individual Proximity Character */
+.text-proximity-char {
+  display: inline-block;
+  position: relative;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Space Character */
+.text-proximity-space {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* Hover Proximity Glow & Highlight Effects */
+.text-proximity-container:hover .text-proximity-char {
+  color: var(--color-gold, #D4B07B);
+  text-shadow: 0 0 16px rgba(212, 176, 123, 0.25);
+}
+
+/* Accessibility / Reduced Motion Fallback */
+@media (prefers-reduced-motion: reduce) {
+  .text-proximity-char {
+    transform: none !important;
+    transition: none !important;
+  }
+}

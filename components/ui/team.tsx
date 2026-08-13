@@ -102,7 +102,6 @@ export default function Team() {
             <div
               className="pk-team-card"
               key={member.name}
-              data-magnetic
             >
               <div className="pk-team-card-frame">
                 <Image

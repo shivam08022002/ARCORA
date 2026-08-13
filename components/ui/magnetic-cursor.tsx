@@ -211,26 +211,58 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
 
         const bounds = el.getBoundingClientRect();
         const computedStyle = window.getComputedStyle(el);
-        const magneticColor = el.getAttribute('data-magnetic-color') || cursorColor;
+        const magneticColor = el.getAttribute('data-magnetic-color');
+        const noInvert = 
+          el.getAttribute('data-no-invert') === 'true' ||
+          el.getAttribute('data-magnetic-no-invert') === 'true' ||
+          el.querySelector('img') !== null ||
+          el.tagName === 'IMG' ||
+          el.classList.contains('pk-team-card') ||
+          el.classList.contains('pk-team-card-frame') ||
+          el.classList.contains('pk-team-avatar');
+
         const dynamicPadding = hoverPadding * (1 + magneticFactor);
         const centerX = bounds.left + bounds.width / 2;
         const centerY = bounds.top + bounds.height / 2;
 
         gsap.killTweensOf(cursorEl);
-        gsap.to(cursorEl, {
-          x: centerX,
-          y: centerY,
-          width: bounds.width + dynamicPadding * 2,
-          height: bounds.height + dynamicPadding * 2,
-          borderRadius: computedStyle.borderRadius,
-          backgroundColor: magneticColor,
-          scaleX: 1,
-          scaleY: 1,
-          rotate: 0,
-          duration: 0.3, 
-          ease: 'power3.out',
-          overwrite: 'auto'
-        });
+
+        if (noInvert) {
+          // Never invert colors over images or cards. Use normal blend mode with subtle gold border accent
+          gsap.to(cursorEl, {
+            x: centerX,
+            y: centerY,
+            width: bounds.width + dynamicPadding * 2,
+            height: bounds.height + dynamicPadding * 2,
+            borderRadius: computedStyle.borderRadius,
+            backgroundColor: 'rgba(212, 176, 123, 0.08)',
+            border: '1.5px solid rgba(212, 176, 123, 0.45)',
+            mixBlendMode: 'normal',
+            scaleX: 1,
+            scaleY: 1,
+            rotate: 0,
+            duration: 0.3,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+        } else {
+          gsap.to(cursorEl, {
+            x: centerX,
+            y: centerY,
+            width: bounds.width + dynamicPadding * 2,
+            height: bounds.height + dynamicPadding * 2,
+            borderRadius: computedStyle.borderRadius,
+            backgroundColor: magneticColor || cursorColor,
+            border: '0px solid transparent',
+            mixBlendMode: blendMode,
+            scaleX: 1,
+            scaleY: 1,
+            rotate: 0,
+            duration: 0.3,
+            ease: 'power3.out',
+            overwrite: 'auto'
+          });
+        }
       };
 
       const handlePointerLeave = () => {
@@ -256,6 +288,8 @@ export const MagneticCursor: FC<MagneticCursorProps> = ({
           height: cursorSize,
           borderRadius: shapeBorderRadius,
           backgroundColor: cursorColor,
+          border: '0px solid transparent',
+          mixBlendMode: blendMode,
           scaleX: 1,
           scaleY: 1,
           duration: detachDuration,
