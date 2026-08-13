@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import ClientLayout from "./client-layout";
+
+export const viewport: Viewport = { themeColor: "#d9ff00", colorScheme: "light", userScalable: false };
 
 export const metadata: Metadata = {
   title: "ARCORA — Architecture Studio",
@@ -18,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-background">
       <body>
         <ClientLayout>{children}</ClientLayout>
       </body>

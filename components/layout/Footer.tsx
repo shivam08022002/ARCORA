@@ -16,7 +16,7 @@ const socialLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0F140E] text-[#F2F0E6] border-t border-[#C5A880]/15">
+    <footer className="brutal-footer">
       <div className="max-w-[1400px] mx-auto px-6 md:px-12">
         {/* Top section */}
         <div className="py-20 md:py-28 grid grid-cols-1 md:grid-cols-12 gap-12">
